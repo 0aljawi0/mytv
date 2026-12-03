@@ -1,5 +1,19 @@
 # Change Log
 
+## 2026-12-03 - Better Kodi providers & EPG refresh
+
+### Changes
+- Replaced unreliable Vision+ relays for RCTI, GTV, MNCTV, ANTV, SCTV with
+  non-DRM HLS providers suited for Kodi:
+  - RCTI / GTV / MNCTV: rctiplus FTA (primary) + mncmedia worker (alt),
+    with `#KODIPROP:inputstream.adaptive.manifest_type=hls`.
+  - SCTV / ANTV: DensTV flashcon (`h217` / `h235`) with DENSGO user-agent and
+    Referer/Origin headers.
+- Refreshed `epg.xml` from upstream `dhasap/dhanytv` and re-filtered to exactly
+  the 16 djangitv channels (channels + programmes); removed duplicate
+  `GTV.id@SD`. EPG now covers 2026-12-01 to 2026-12-08.
+- Backed up previous EPG: `epg.xml.20261203_124217.bak`.
+
 ## 2026-12-03 - Filter to Indonesian national TV channels
 
 ### Changes
