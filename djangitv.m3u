@@ -40,9 +40,6 @@ https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8
 #EXTINF:-1 tvg-id="MetroTV.id" tvg-logo="https://thumbor.prod.vidiocdn.com/u0aa_S_rQeujrp5eR6LwXdertrI=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/777/ea8483.png" group-title="TV Nasional Indonesia",Metro TV HD
 https://astatv.karaa.web.id/api/s/14.m3u8
 
-#EXTINF:-1 tvg-id="NET.id" tvg-name="NET" group-title="TV Nasional Indonesia",NET
-http://103.165.207.108:8000/play/a003/index.m3u8
-
 #EXTINF:-1 tvg-id="KompasTV.id" tvg-logo="https://thumbor.prod.vidiocdn.com/Pf8yLSfHEUZeRI9tUzLDR2U8Zow=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/874/042ca3.png" group-title="TV Nasional Indonesia",Kompas TV HD (Alt 2)
 #EXTVLCOPT:http-referrer=https://www.dens.tv/
 #EXTVLCOPT:http-origin=https://www.dens.tv
@@ -56,16 +53,6 @@ https://op-flashcon-digdayahd-1.dens.tv/s/s104/index.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 #KODIPROP:inputstream.adaptive.stream_headers=Referer=https://astatv.karaa.web.id/|user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://astatv.karaa.web.id/api/s/5106.m3u8
-
-#EXTINF:-1 tvg-id="RTV.id" group-title="TV Nasional Indonesia",RTV (Indihome)
-https://rtvstream.rtv.co.id:4555/hls/rtv.m3u8
-
-#EXTINF:-1 tvg-id="21" tvg-name="RTV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=_IKDZqZdNNDJG8xIO5u14oKTpcLSEhEk_BD2BxhnxfSCmoEfTFVlC2uBHaijaEhrIjrDn16juitqohTbTMtOq9CmCCKwJgUwOK7Dtcmagi4lSioaiY87dGo2j9C3SKdoxEoXiJRQXOQuyHY3ZTo90X4l2oj4p6CKu-C4K49yPkauiF7JusyTyNTUWJxiQv6O5XGgrz55gZzSTuUcK8svk_im9rWyn2GXdA" group-title="TV Nasional Indonesia",RTV (2)
-https://astatv.karaa.web.id/api/s/21.m3u8
-
-#EXTINF:-1 tvg-id="TVRI.id" tvg-logo="https://thumbor.prod.vidiocdn.com/F6W__Y0wn_7mFW0cOuz7mi7qjWU=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/6441/528cc9.png" group-title="TV Nasional Indonesia",TVRI Nasional (HLS - Tanpa DRM)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0
-https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8
 
 #EXTINF:-1 tvg-id="CNBCIndonesia.id@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/CNBC_Indonesia_2025.svg/960px-CNBC_Indonesia_2025.svg.png" group-title="TV Nasional Indonesia",CNBC Indonesia (720p)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36
