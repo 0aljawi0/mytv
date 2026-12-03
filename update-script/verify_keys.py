@@ -1,10 +1,10 @@
-#!/usr/bin/env python3
-"""Verify and fix ClearKey keys in dhanytv.m3u.
+﻿#!/usr/bin/env python3
+"""Verify and fix ClearKey keys in djangitv.m3u.
 
 Searches BOTH backwards and forwards from each EXTINF for the
 associated license_key line, then replaces with correct value.
 
-Usage: python3 verify_keys.py dhanytv.m3u
+Usage: python3 verify_keys.py djangitv.m3u
 """
 import re
 import sys
@@ -782,7 +782,7 @@ def _extinf_channel_name(line: str) -> str:
 
 
 def main() -> int:
-    filepath = sys.argv[1] if len(sys.argv) > 1 else "dhanytv.m3u"
+    filepath = sys.argv[1] if len(sys.argv) > 1 else "djangitv.m3u"
     with open(filepath) as f:
         lines = f.read().split("\n")
 
@@ -835,3 +835,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

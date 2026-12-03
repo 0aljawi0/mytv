@@ -1,6 +1,6 @@
-[project]
+﻿[project]
 id = "01M8758P9GS145A3FEY24VG13A"
-slug = "dhanytv"
+slug = "djangitv"
 tags = []
 note = ""
 
@@ -12,3 +12,4 @@ pre_push = []
 
 [ignore]
 extra = []
+

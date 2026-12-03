@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """make_televizo.py — generator playlist M3U khusus APK Televizo.
 
 Aturan mengikuti /tmp/qc/televizo/SPEC.md (bagian "Rekomendasi implementasi"):
@@ -20,9 +20,9 @@ Aturan mengikuti /tmp/qc/televizo/SPEC.md (bagian "Rekomendasi implementasi"):
 Hanya stdlib. Pemakaian:
 
     python3 make_televizo.py INPUT.m3u \
-        --out-full out/dhanytv-televizo.m3u8 \
-        --out-id   out/dhanytv-televizo-id.m3u8 \
-        --epg-url  https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml \
+        --out-full out/djangitv-televizo.m3u8 \
+        --out-id   out/djangitv-televizo-id.m3u8 \
+        --epg-url  https://raw.githubusercontent.com/dhasap/djangitv/main/epg.xml \
         --report   out/report.json
 """
 
@@ -36,7 +36,7 @@ import sys
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
-DEFAULT_EPG_URL = "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
+DEFAULT_EPG_URL = "https://raw.githubusercontent.com/dhasap/djangitv/main/epg.xml"
 
 # Grup yang dianggap "Indonesia" untuk varian Indonesia-only (SPEC §6).
 DEFAULT_ID_GROUPS = ("Indonesia Channels", "Local Channels", "TVRI")
@@ -128,7 +128,7 @@ def parse_playlist(path: str) -> Tuple[Dict[str, str], List[Entry]]:
     """Baca file M3U menjadi header + daftar entri.
 
     Toleran terhadap urutan: tag #EXTVLCOPT/#KODIPROP boleh muncul sebelum
-    maupun sesudah #EXTINF (dua-duanya ada di dhanytv.m3u).
+    maupun sesudah #EXTINF (dua-duanya ada di djangitv.m3u).
     """
     header: Dict[str, str] = {}
     entries: List[Entry] = []
@@ -160,7 +160,7 @@ def parse_playlist(path: str) -> Tuple[Dict[str, str], List[Entry]]:
             if line.startswith("#"):
                 # Tag tambahan: menempel ke entri aktif, atau menunggu EXTINF.
                 # Entri yang URL-nya sudah terbaca dianggap selesai, jadi tag
-                # sesudahnya milik entri berikutnya (pola dhanytv.m3u).
+                # sesudahnya milik entri berikutnya (pola djangitv.m3u).
                 if current is not None and current.url:
                     flush()
                 if current is not None:
@@ -621,3 +621,4 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

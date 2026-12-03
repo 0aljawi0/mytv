@@ -1,4 +1,4 @@
-name: Auto Update IPTV Playlist
+﻿name: Auto Update IPTV Playlist
 
 on:
   schedule:
@@ -81,7 +81,7 @@ jobs:
         env:
           SANITIZE_PATTERNS: ${{ secrets.SANITIZE_PATTERNS }}
         run: |
-          TARGET_FILE="dhanytv.m3u"
+          TARGET_FILE="djangitv.m3u"
           SOURCE_FILE="source_latest.m3u"
 
           if [ ! -f "$TARGET_FILE" ]; then
@@ -110,14 +110,14 @@ jobs:
       - name: Early Cleanup (remove dead-channel dupes before extra injection)
         run: |
           echo "=== Early cleanup: removing dead-channel duplicates ==="
-          python3 update-script/cleanup_playlist.py dhanytv.m3u --write || true
+          python3 update-script/cleanup_playlist.py djangitv.m3u --write || true
 
       - name: Inject Curated Extra Channels (World Cup, events)
         run: |
           echo "=== Injecting curated extra channels (update-script/extra_channels.m3u) ==="
-          BEFORE=$(grep -c '#EXTINF' dhanytv.m3u || true); BEFORE=${BEFORE:-0}
+          BEFORE=$(grep -c '#EXTINF' djangitv.m3u || true); BEFORE=${BEFORE:-0}
           python3 update-script/merge_extra.py --ci
-          AFTER=$(grep -c '#EXTINF' dhanytv.m3u || true); AFTER=${AFTER:-0}
+          AFTER=$(grep -c '#EXTINF' djangitv.m3u || true); AFTER=${AFTER:-0}
           echo "Extra channels: $((AFTER - BEFORE)) injected (total: $AFTER)"
 
       - name: Merge International Channels (iptv-org)
@@ -126,17 +126,17 @@ jobs:
           echo "=== Merging international channels from iptv-org ==="
           # grep -c tetap mencetak "0" lalu exit 1 saat tidak ada match;
           # "|| echo 0" menghasilkan "0\n0" dan bikin $(( )) error.
-          BEFORE=$(grep -c '#EXTINF' dhanytv.m3u || true); BEFORE=${BEFORE:-0}
+          BEFORE=$(grep -c '#EXTINF' djangitv.m3u || true); BEFORE=${BEFORE:-0}
           python3 update-script/merge_international.py --ci
-          AFTER=$(grep -c '#EXTINF' dhanytv.m3u || true); AFTER=${AFTER:-0}
+          AFTER=$(grep -c '#EXTINF' djangitv.m3u || true); AFTER=${AFTER:-0}
           ADDED=$((AFTER - BEFORE))
           echo "International channels: $ADDED added (total: $AFTER)"
 
       - name: Merge astatv Channels (extra source)
         run: |
           echo "=== Merging channels from astatv API (astatv.karaa.web.id) ==="
-          BEFORE=$(grep -c '#EXTINF' dhanytv.m3u || echo "0")
-          python3 update-script/merge_astatv.py dhanytv.m3u \
+          BEFORE=$(grep -c '#EXTINF' djangitv.m3u || echo "0")
+          python3 update-script/merge_astatv.py djangitv.m3u \
             --base "https://astatv.karaa.web.id" \
             --prefer-astatv \
             --prune-unplayable \
@@ -144,17 +144,17 @@ jobs:
             --report astatv_report.json || {
               echo "WARNING: merge astatv gagal, lanjut tanpa sumber ini"
             }
-          AFTER=$(grep -c '#EXTINF' dhanytv.m3u || echo "0")
+          AFTER=$(grep -c '#EXTINF' djangitv.m3u || echo "0")
           echo "astatv: total channel sekarang $AFTER (sebelum $BEFORE)"
 
       - name: Prune dead astatv rows
         timeout-minutes: 20
         run: |
           echo "=== Buang baris astatv yang manifest-nya kosong/mati ==="
-          python3 update-script/check_playlist.py dhanytv.m3u --only astatv.karaa.web.id \
+          python3 update-script/check_playlist.py djangitv.m3u --only astatv.karaa.web.id \
             --workers 12 --out /tmp/astatv_check.json || true
           if [ -f /tmp/astatv_check.json ]; then
-            python3 update-script/repair_playlist.py dhanytv.m3u /tmp/astatv_check.json --write --max-drop-pct 25 \
+            python3 update-script/repair_playlist.py djangitv.m3u /tmp/astatv_check.json --write --max-drop-pct 25 \
               --report /tmp/astatv_repair.json || echo "WARN: repair astatv dilewati"
           fi
 
@@ -162,30 +162,30 @@ jobs:
         timeout-minutes: 45
         run: |
           echo "=== Uji semua entri, buang yang benar-benar mati ==="
-          python3 update-script/check_playlist.py dhanytv.m3u --workers 12 \
+          python3 update-script/check_playlist.py djangitv.m3u --workers 12 \
             --out /tmp/full_check.json || true
           if [ -f /tmp/full_check.json ]; then
-            python3 update-script/repair_playlist.py dhanytv.m3u /tmp/full_check.json \
+            python3 update-script/repair_playlist.py djangitv.m3u /tmp/full_check.json \
               --write --safe-only --max-drop-pct 25 --report /tmp/repair_report.json || echo "WARN: repair dilewati"
           fi
 
       - name: Normalize channel groups
         run: |
           echo "=== Rapikan nama grup (gabung duplikat, buang grup sampah) ==="
-          python3 update-script/normalize_groups.py dhanytv.m3u --write
+          python3 update-script/normalize_groups.py djangitv.m3u --write
 
       - name: Tag DASH entries served as .m3u8
         timeout-minutes: 15
         run: |
           echo "=== Tandai entri DASH (astatv menyajikan MPD di path .m3u8) ==="
-          python3 update-script/tag_dash.py dhanytv.m3u --write || echo "WARN: tag dash dilewati"
+          python3 update-script/tag_dash.py djangitv.m3u --write || echo "WARN: tag dash dilewati"
 
       - name: Fix ClearKey license keys
         env:
           FIX_CLEARKEY_URLS: "${{ secrets.PLAYLIST_SOURCE_2 }}"
         run: |
           echo "=== Fixing ClearKey keys ==="
-          python3 update-script/fix_clearkeys.py dhanytv.m3u
+          python3 update-script/fix_clearkeys.py djangitv.m3u
 
       - name: Fix DASH URLs + ClearKey keys (astatv)
         timeout-minutes: 10
@@ -193,20 +193,20 @@ jobs:
           # Dijalankan setelah fix_clearkeys: kunci dari /api/ck/<id> harus
           # menang atas peta CORRECT_CLEARKEYS yang bisa basi.
           echo "=== Ekstensi .mpd + kunci ClearKey untuk entri DASH astatv ==="
-          python3 update-script/fix_dash_urls.py dhanytv.m3u --write \
+          python3 update-script/fix_dash_urls.py djangitv.m3u --write \
             --report /tmp/dash_urls.json || echo "WARN: fix_dash_urls dilewati"
 
       - name: Apply protected sources (hasil harvest)
         run: |
           echo "=== Apply protected sources ==="
-          python3 update-script/apply_protected.py dhanytv.m3u --report protected_report.json
+          python3 update-script/apply_protected.py djangitv.m3u --report protected_report.json
           cat protected_report.json
 
       - name: Normalize M3U tags (kompatibilitas player)
         run: |
           echo "=== Normalize M3U tags ==="
-          python3 update-script/fix_tags.py dhanytv.m3u /tmp/dh_tags.m3u --apply --add-inputstream
-          mv /tmp/dh_tags.m3u dhanytv.m3u
+          python3 update-script/fix_tags.py djangitv.m3u /tmp/dh_tags.m3u --apply --add-inputstream
+          mv /tmp/dh_tags.m3u djangitv.m3u
 
       - name: Clean Playlist & Generate OTT Variant
         env:
@@ -217,13 +217,13 @@ jobs:
           if [ -n "$SANITIZE_PATTERNS" ]; then
             SANITIZE_ARG=(--sanitize "$SANITIZE_PATTERNS")
           fi
-          python3 update-script/cleanup_playlist.py dhanytv.m3u --write --ott-output dhanytv-ott.m3u --check "${SANITIZE_ARG[@]}"
+          python3 update-script/cleanup_playlist.py djangitv.m3u --write --ott-output djangitv-ott.m3u --check "${SANITIZE_ARG[@]}"
           # Re-fix ClearKeys after final cleanup
-          FIX_CLEARKEY_URLS="${{ secrets.PLAYLIST_SOURCE_2 }}" python3 update-script/fix_clearkeys.py dhanytv.m3u
-          echo "Playlist channels : $(grep -c '#EXTINF' dhanytv.m3u || echo '0')"
-          echo "OTT channels      : $(grep -c '#EXTINF' dhanytv-ott.m3u || echo '0')"
+          FIX_CLEARKEY_URLS="${{ secrets.PLAYLIST_SOURCE_2 }}" python3 update-script/fix_clearkeys.py djangitv.m3u
+          echo "Playlist channels : $(grep -c '#EXTINF' djangitv.m3u || echo '0')"
+          echo "OTT channels      : $(grep -c '#EXTINF' djangitv-ott.m3u || echo '0')"
           # Validate OTT: must not contain active .mpd (DASH) URLs
-          DASH_IN_OTT=$(grep -v '^#' dhanytv-ott.m3u | grep -c '\.mpd' || true)
+          DASH_IN_OTT=$(grep -v '^#' djangitv-ott.m3u | grep -c '\.mpd' || true)
           if [ "$DASH_IN_OTT" -gt 0 ]; then
             echo "ERROR: OTT playlist mengandung $DASH_IN_OTT channel DASH (.mpd)!"
             echo "  cleanup_playlist.py seharusnya membuang semua DASH dari OTT."
@@ -238,49 +238,49 @@ jobs:
           # repack HLS (/api/h) untuk channel ClearKey, jadi tambahkan kembali
           # dalam bentuk yang bisa diputar player HLS-only.
           python3 update-script/astatv_ott.py \
-            --main dhanytv.m3u --ott dhanytv-ott.m3u --write \
+            --main djangitv.m3u --ott djangitv-ott.m3u --write \
             --report /tmp/astatv_ott.json || echo "WARN: astatv OTT dilewati"
-          echo "OTT channels      : $(grep -c '#EXTINF' dhanytv-ott.m3u || echo '0')"
+          echo "OTT channels      : $(grep -c '#EXTINF' djangitv-ott.m3u || echo '0')"
 
       - name: Apply protected sources (final pass)
         run: |
           echo "=== Apply protected sources (final, setelah cleanup) ==="
-          python3 update-script/apply_protected.py dhanytv.m3u --report protected_report_final.json
+          python3 update-script/apply_protected.py djangitv.m3u --report protected_report_final.json
           cat protected_report_final.json
 
       - name: Lint kompatibilitas M3U (laporan)
         run: |
           echo "=== Lint kompatibilitas ==="
-          python3 update-script/compat_check.py dhanytv.m3u --epg epg.xml || true
+          python3 update-script/compat_check.py djangitv.m3u --epg epg.xml || true
 
       - name: Re-fix ClearKeys after cleanup
         run: |
           echo "=== Re-fixing ClearKeys after cleanup ==="
-          BEFORE=$(grep -c 'license_key=' dhanytv.m3u || echo 0)
-          python3 update-script/fix_clearkeys.py dhanytv.m3u
-          AFTER=$(grep -c 'license_key=' dhanytv.m3u || echo 0)
+          BEFORE=$(grep -c 'license_key=' djangitv.m3u || echo 0)
+          python3 update-script/fix_clearkeys.py djangitv.m3u
+          AFTER=$(grep -c 'license_key=' djangitv.m3u || echo 0)
           echo "ClearKey entries: $BEFORE -> $AFTER"
 
       - name: Verify critical ClearKey keys
         timeout-minutes: 20
         run: |
           echo "=== Verifying critical ClearKey keys ==="
-          python3 update-script/verify_keys.py dhanytv.m3u
+          python3 update-script/verify_keys.py djangitv.m3u
           echo "Key verification complete"
 
       - name: Normalisasi akhir M3U (tag order + dedupe id)
         run: |
-          python3 update-script/fix_tags.py dhanytv.m3u /tmp/m3u_final.m3u --apply --add-inputstream
-          mv /tmp/m3u_final.m3u dhanytv.m3u
-          python3 update-script/fix_tags.py dhanytv-ott.m3u /tmp/ott_final.m3u --apply
-          mv /tmp/ott_final.m3u dhanytv-ott.m3u
-          echo "entri: $(grep -c '#EXTINF' dhanytv.m3u)"
+          python3 update-script/fix_tags.py djangitv.m3u /tmp/m3u_final.m3u --apply --add-inputstream
+          mv /tmp/m3u_final.m3u djangitv.m3u
+          python3 update-script/fix_tags.py djangitv-ott.m3u /tmp/ott_final.m3u --apply
+          mv /tmp/ott_final.m3u djangitv-ott.m3u
+          echo "entri: $(grep -c '#EXTINF' djangitv.m3u)"
 
       - name: Validate ClearKey entries (drop revoked keys)
         continue-on-error: true
         timeout-minutes: 15
         run: |
-          python3 update-script/validate_clearkeys.py dhanytv.m3u --write || echo "WARN: clearkey validation skipped"
+          python3 update-script/validate_clearkeys.py djangitv.m3u --write || echo "WARN: clearkey validation skipped"
 
       - name: Download EPG Sources (Multi-Source)
         timeout-minutes: 15
@@ -327,7 +327,7 @@ jobs:
         run: |
           echo "=== Generate Custom EPG ==="
           python3 update-script/generate_epg.py \
-            --m3u dhanytv.m3u \
+            --m3u djangitv.m3u \
             --output epg.xml \
             --sources \
               epgshare01_ID1.xml epgshare01_SG1.xml epgshare01_MY1.xml \
@@ -355,49 +355,49 @@ jobs:
         timeout-minutes: 10
         run: |
           echo "=== Melengkapi EPG untuk channel yang belum tercakup ==="
-          python3 update-script/append_epg.py dhanytv.m3u epg.xml --assign-ids --prune --write
+          python3 update-script/append_epg.py djangitv.m3u epg.xml --assign-ids --prune --write
           echo "EPG channels: $(grep -c '<channel ' epg.xml)"
           echo "EPG programmes: $(grep -c '<programme ' epg.xml)"
 
       - name: Urutkan channel per popularitas + bangun varian Televizo
         run: |
-          echo "=== Urutkan dhanytv.m3u (paling sering ditonton di atas) ==="
-          cp dhanytv.m3u /tmp/pre_sort.m3u
-          python3 update-script/sort_channels.py dhanytv.m3u --apply \
+          echo "=== Urutkan djangitv.m3u (paling sering ditonton di atas) ==="
+          cp djangitv.m3u /tmp/pre_sort.m3u
+          python3 update-script/sort_channels.py djangitv.m3u --apply \
             --verify-against /tmp/pre_sort.m3u --report /tmp/sort_report.json
 
           echo "=== Urutkan varian OTT dengan urutan yang sama ==="
-          python3 update-script/sort_channels.py dhanytv-ott.m3u --apply \
+          python3 update-script/sort_channels.py djangitv-ott.m3u --apply \
             --report /tmp/sort_report_ott.json
 
           echo "=== Verifikasi hasil urutan ==="
-          python3 update-script/sort_channels.py dhanytv.m3u --check
-          python3 update-script/sort_channels.py dhanytv-ott.m3u --check
+          python3 update-script/sort_channels.py djangitv.m3u --check
+          python3 update-script/sort_channels.py djangitv-ott.m3u --check
 
           echo "=== Bangun playlist khusus Televizo (penuh + Indonesia) ==="
           mkdir -p televizo
-          python3 update-script/make_televizo.py dhanytv.m3u \
-            --out-full televizo/dhanytv-televizo.m3u8 \
-            --out-id televizo/dhanytv-televizo-id.m3u8 \
-            --epg-url "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml" \
+          python3 update-script/make_televizo.py djangitv.m3u \
+            --out-full televizo/djangitv-televizo.m3u8 \
+            --out-id televizo/djangitv-televizo-id.m3u8 \
+            --epg-url "https://raw.githubusercontent.com/dhasap/djangitv/main/epg.xml" \
             --report televizo/report.json
 
-          echo "Televizo penuh     : $(grep -c '#EXTINF' televizo/dhanytv-televizo.m3u8 || echo 0)"
-          echo "Televizo Indonesia : $(grep -c '#EXTINF' televizo/dhanytv-televizo-id.m3u8 || echo 0)"
-          echo "Salinan playlist   : $(grep -c '#EXTINF' dhanytv.m3u || echo 0)"
+          echo "Televizo penuh     : $(grep -c '#EXTINF' televizo/djangitv-televizo.m3u8 || echo 0)"
+          echo "Televizo Indonesia : $(grep -c '#EXTINF' televizo/djangitv-televizo-id.m3u8 || echo 0)"
+          echo "Salinan playlist   : $(grep -c '#EXTINF' djangitv.m3u || echo 0)"
 
       - name: Safety Gate (cegah penghapusan channel/EPG tidak sengaja)
         env:
           ALLOW_BIG_DROP: ${{ inputs.allow_big_drop || 'false' }}
         run: |
           echo "=== Safety gate: memverifikasi tidak ada yang terhapus tidak sengaja ==="
-          OLD_CH=$(git show HEAD:dhanytv.m3u 2>/dev/null | grep -c '#EXTINF' || true); OLD_CH=${OLD_CH:-0}
-          NEW_CH=$(grep -c '#EXTINF' dhanytv.m3u || true); NEW_CH=${NEW_CH:-0}
+          OLD_CH=$(git show HEAD:djangitv.m3u 2>/dev/null | grep -c '#EXTINF' || true); OLD_CH=${OLD_CH:-0}
+          NEW_CH=$(grep -c '#EXTINF' djangitv.m3u || true); NEW_CH=${NEW_CH:-0}
           OLD_PROG=$(git show HEAD:epg.xml 2>/dev/null | grep -c '<programme ' || true); OLD_PROG=${OLD_PROG:-0}
           NEW_PROG=$(grep -c '<programme ' epg.xml || true); NEW_PROG=${NEW_PROG:-0}
-          OTT_CH=$(grep -c '#EXTINF' dhanytv-ott.m3u 2>/dev/null || true); OTT_CH=${OTT_CH:-0}
-          OLD_OTT=$(git show HEAD:dhanytv-ott.m3u 2>/dev/null | grep -c '#EXTINF' || true); OLD_OTT=${OLD_OTT:-0}
-          DUPES=$(grep -v '^#' dhanytv.m3u | sort | uniq -d | wc -l)
+          OTT_CH=$(grep -c '#EXTINF' djangitv-ott.m3u 2>/dev/null || true); OTT_CH=${OTT_CH:-0}
+          OLD_OTT=$(git show HEAD:djangitv-ott.m3u 2>/dev/null | grep -c '#EXTINF' || true); OLD_OTT=${OLD_OTT:-0}
+          DUPES=$(grep -v '^#' djangitv.m3u | sort | uniq -d | wc -l)
           echo "Channels: $OLD_CH -> $NEW_CH | OTT: $OLD_OTT -> $OTT_CH | EPG programmes: $OLD_PROG -> $NEW_PROG | URL ganda: $DUPES"
 
           fail=0
@@ -460,13 +460,13 @@ jobs:
       - name: Check for Changes
         id: check_changes
         run: |
-          CHANGED_FILES=$(git status --porcelain -- dhanytv.m3u dhanytv-ott.m3u epg.xml update-script/ televizo/)
+          CHANGED_FILES=$(git status --porcelain -- djangitv.m3u djangitv-ott.m3u epg.xml update-script/ televizo/)
           if [ -z "$CHANGED_FILES" ]; then
             echo "has_changes=false" >> $GITHUB_OUTPUT
           else
             echo "has_changes=true" >> $GITHUB_OUTPUT
             echo "$CHANGED_FILES"
-            git diff --stat dhanytv.m3u dhanytv-ott.m3u epg.xml update-script/ televizo/ || true
+            git diff --stat djangitv.m3u djangitv-ott.m3u epg.xml update-script/ televizo/ || true
           fi
 
       - name: Commit and Push Changes
@@ -474,10 +474,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add dhanytv.m3u dhanytv-ott.m3u epg.xml update-script/ televizo/
+          git add djangitv.m3u djangitv-ott.m3u epg.xml update-script/ televizo/
           COMMIT_DATE=$(date -u '+%Y-%m-%d %H:%M UTC')
-          CHANNEL_COUNT=$(grep -c '#EXTINF' dhanytv.m3u || echo "0")
-          OTT_CHANNEL_COUNT=$(grep -c '#EXTINF' dhanytv-ott.m3u 2>/dev/null || echo "0")
+          CHANNEL_COUNT=$(grep -c '#EXTINF' djangitv.m3u || echo "0")
+          OTT_CHANNEL_COUNT=$(grep -c '#EXTINF' djangitv-ott.m3u 2>/dev/null || echo "0")
           EPG_CHANNELS=$(grep -c '<channel ' epg.xml 2>/dev/null || echo "0")
           git commit -m "auto-update: Playlist + OTT + EPG ($CHANNEL_COUNT ch, $OTT_CHANNEL_COUNT OTT, $EPG_CHANNELS EPG) - $COMMIT_DATE"
           git push
@@ -489,9 +489,10 @@ jobs:
           echo "  Auto-Update IPTV Playlist + EPG"
           echo "============================================"
           echo "Tanggal   : $(date -u '+%Y-%m-%d %H:%M UTC')"
-          echo "Channel   : $(grep -c '#EXTINF' dhanytv.m3u 2>/dev/null || echo 'N/A')"
-          echo "OTT Ch    : $(grep -c '#EXTINF' dhanytv-ott.m3u 2>/dev/null || echo 'N/A')"
+          echo "Channel   : $(grep -c '#EXTINF' djangitv.m3u 2>/dev/null || echo 'N/A')"
+          echo "OTT Ch    : $(grep -c '#EXTINF' djangitv-ott.m3u 2>/dev/null || echo 'N/A')"
           echo "EPG Ch    : $(grep -c '<channel ' epg.xml 2>/dev/null || echo 'N/A')"
           echo "EPG Size  : $(du -h epg.xml 2>/dev/null | cut -f1 || echo 'N/A')"
           echo "Perubahan : ${{ steps.check_changes.outputs.has_changes }}"
           echo "============================================"
+

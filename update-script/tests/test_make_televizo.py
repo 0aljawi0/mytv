@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Unit test make_televizo.py — playlist sintetis kecil, stdlib unittest.
 
 Jalankan: python3 -m unittest -v test_make_televizo.py
@@ -16,7 +16,7 @@ sys.path.insert(0, HERE)
 
 import make_televizo as tv  # noqa: E402
 
-EPG_URL = "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
+EPG_URL = "https://raw.githubusercontent.com/dhasap/djangitv/main/epg.xml"
 
 SYNTHETIC = """#EXTM3U url-tvg="http://sisa-lama/epg.xml" x-tvg-url="http://sisa-lama/epg.xml"
 
@@ -221,3 +221,4 @@ class RenumberTests(unittest.TestCase):
                  open(full, encoding="utf-8") if ln.startswith("#EXTINF")]
         self.assertEqual(len(names), len(set(names)), names)
         self.assertEqual(names, ["BBC Earth"])
+

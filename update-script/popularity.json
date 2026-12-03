@@ -1,8 +1,8 @@
-{
+﻿{
   "version": 1,
   "sumber": [
-    "https://raw.githubusercontent.com/dhasap/dhanytv/main/dhanytv.m3u",
-    "https://github.com/dhasap/dhanytv",
+    "https://raw.githubusercontent.com/dhasap/djangitv/main/djangitv.m3u",
+    "https://github.com/dhasap/djangitv",
     "https://www.nielsen.com/insights/",
     "https://www.agbnielsen.com/",
     "https://www.vidio.com/",
@@ -353,5 +353,6 @@
       "alasan": "Tier estimate dari kanal Amerika Latin dan Afrika yang tersisa: Brasil mendominasi (Band, Rede, Premiere, SporTV), sisanya Meksiko/Argentina/Afrika."
     }
   ],
-  "catatan": "Peringkat = tier estimate editorial, bukan angka rating terukur. Urutan tier 0 mengikuti estimasi rating Nielsen/agensi riset 2025-2026 yang diberikan pemilik playlist; tier lain diurutkan dari bobot tayangan (hak siar, bahasa, kedekatan budaya) dan setiap tier punya alasan tertulis. Nama kanal diambil persis dari dhanytv.m3u dengan tag kualitas dibuang (HD/FHD/UHD/4K/(720p) dst). Kanal yang diminta tapi tidak ada di playlist dan karena itu tidak dimasukkan: DAAI TV, TVRI Sport, Champions TV, MNC Sports, Bioskop Indonesia, My Cinema, Starz, Syfy, Paramount, Sony, Warner, MGM, Cinema World, Disney XD, Pogo, Chutti TV, Discovery, National Geographic, Animal Planet, Smithsonian, Insight TV, i24, Match TV, S Sport, Ziggo Sport, TVB, ABS-CBN, GMA, Thai PBS, MCOT, VTV, HTV, Rotana, ON E, Abu Dhabi, France 2/3/5, TF1, M6, BFM, ZDF, RTL, ProSieben, TVE, Antena 3, Telecinco, RTP, BBC One/Two, ITV, Channel 4/5 UK, Globo, Record, SBT, Televisa, Caracol, RCN, Telefe, El Trece, Canal 13, SABC, Fuji TV, TV Asahi, SBS Korea, JTBC. LBC dan Italia 2 hanya tersedia sebagai baris geo-blocked, jadi tidak diikutkan. Playlist berisi 859 kanal; dataset ini 259 kanal yang relevan untuk audiens Indonesia. Verifikasi: 259/259 nama (setelah normalisasi buang tag kualitas) ditemukan di dhanytv.m3u; 0 tidak match."
+  "catatan": "Peringkat = tier estimate editorial, bukan angka rating terukur. Urutan tier 0 mengikuti estimasi rating Nielsen/agensi riset 2025-2026 yang diberikan pemilik playlist; tier lain diurutkan dari bobot tayangan (hak siar, bahasa, kedekatan budaya) dan setiap tier punya alasan tertulis. Nama kanal diambil persis dari djangitv.m3u dengan tag kualitas dibuang (HD/FHD/UHD/4K/(720p) dst). Kanal yang diminta tapi tidak ada di playlist dan karena itu tidak dimasukkan: DAAI TV, TVRI Sport, Champions TV, MNC Sports, Bioskop Indonesia, My Cinema, Starz, Syfy, Paramount, Sony, Warner, MGM, Cinema World, Disney XD, Pogo, Chutti TV, Discovery, National Geographic, Animal Planet, Smithsonian, Insight TV, i24, Match TV, S Sport, Ziggo Sport, TVB, ABS-CBN, GMA, Thai PBS, MCOT, VTV, HTV, Rotana, ON E, Abu Dhabi, France 2/3/5, TF1, M6, BFM, ZDF, RTL, ProSieben, TVE, Antena 3, Telecinco, RTP, BBC One/Two, ITV, Channel 4/5 UK, Globo, Record, SBT, Televisa, Caracol, RCN, Telefe, El Trece, Canal 13, SABC, Fuji TV, TV Asahi, SBS Korea, JTBC. LBC dan Italia 2 hanya tersedia sebagai baris geo-blocked, jadi tidak diikutkan. Playlist berisi 859 kanal; dataset ini 259 kanal yang relevan untuk audiens Indonesia. Verifikasi: 259/259 nama (setelah normalisasi buang tag kualitas) ditemukan di djangitv.m3u; 0 tidak match."
 }
+

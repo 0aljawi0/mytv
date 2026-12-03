@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-"""QC ketat playlist dhanytv — struktural + uji tayang (tanpa dependensi luar).
+﻿#!/usr/bin/env python3
+"""QC ketat playlist djangitv — struktural + uji tayang (tanpa dependensi luar).
 
 Struktural (cepat, tanpa jaringan):
   * header #EXTM3U + url-tvg/x-tvg-url
@@ -15,8 +15,8 @@ Live (jaringan, lambat):
     saat CPU sedang sibuk
 
 Pemakaian:
-    python3 update-script/qc_strict.py dhanytv.m3u --epg epg.xml --struct-only
-    python3 update-script/qc_strict.py dhanytv.m3u --epg epg.xml --live \
+    python3 update-script/qc_strict.py djangitv.m3u --epg epg.xml --struct-only
+    python3 update-script/qc_strict.py djangitv.m3u --epg epg.xml --live \
         --workers 3 --out /tmp/qc_live.jsonl
 """
 from __future__ import annotations
@@ -247,7 +247,7 @@ def live_one(e: dict, seconds: int = 6, tmpdir: str = "/tmp") -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="QC ketat playlist dhanytv")
+    ap = argparse.ArgumentParser(description="QC ketat playlist djangitv")
     ap.add_argument("playlist")
     ap.add_argument("--epg")
     ap.add_argument("--sort-script",
@@ -326,3 +326,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-"""Urutkan playlist dhanytv: kanal paling sering ditonton di atas, fallback menempel.
+﻿#!/usr/bin/env python3
+"""Urutkan playlist djangitv: kanal paling sering ditonton di atas, fallback menempel.
 
 Aturan
 ------
@@ -17,9 +17,9 @@ Aturan
 
 Pemakaian
 ---------
-    python3 sort_channels.py dhanytv.m3u --apply
-    python3 sort_channels.py dhanytv.m3u --check          # exit 1 kalau belum urut
-    python3 sort_channels.py dhanytv.m3u --verify-against dhanytv.m3u.bak
+    python3 sort_channels.py djangitv.m3u --apply
+    python3 sort_channels.py djangitv.m3u --check          # exit 1 kalau belum urut
+    python3 sort_channels.py djangitv.m3u --verify-against djangitv.m3u.bak
 """
 from __future__ import annotations
 
@@ -302,7 +302,7 @@ def check_sorted(blocks: list[list[Entry]], rank: dict[str, tuple[int, int]]) ->
 
 # ----------------------------------------------------------------------- main
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Urutkan playlist dhanytv per popularitas")
+    ap = argparse.ArgumentParser(description="Urutkan playlist djangitv per popularitas")
     ap.add_argument("playlist")
     ap.add_argument("--apply", action="store_true", help="tulis hasil ke file")
     ap.add_argument("--output", help="tulis ke file lain")
@@ -384,3 +384,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

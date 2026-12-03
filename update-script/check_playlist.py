@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """check_playlist.py — uji hidup/mati SETIAP entri playlist (HLS & DASH).
 
 Rantai yang diuji:
@@ -9,7 +9,7 @@ Rantai yang diuji:
 Header dari #EXTVLCOPT / #KODIPROP ikut dikirim (User-Agent, Referer, Origin).
 
 Contoh:
-    python3 update-script/check_playlist.py dhanytv.m3u --workers 40 --out /tmp/tv_test.json
+    python3 update-script/check_playlist.py djangitv.m3u --workers 40 --out /tmp/tv_test.json
 """
 from __future__ import annotations
 
@@ -409,3 +409,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

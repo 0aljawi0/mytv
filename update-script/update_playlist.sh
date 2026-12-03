@@ -1,14 +1,14 @@
-#!/bin/bash
+﻿#!/bin/bash
 # ============================================================
-# dhanytv - Manual Update Script
+# djangitv - Manual Update Script
 # Playlist IPTV + International Merge + Custom EPG Generator
 # ============================================================
 
 set -e
 
 TOKEN=""
-REPO="dhasap/dhanytv"
-TARGET_FILE="dhanytv.m3u"
+REPO="dhasap/djangitv"
+TARGET_FILE="djangitv.m3u"
 EPG_OUTPUT="epg.xml"
 
 # Colors
@@ -21,7 +21,7 @@ NC='\033[0m'
 print_banner() {
     echo -e "${CYAN}"
     echo "╔══════════════════════════════════════╗"
-    echo "║   dhanytv Manual Update Script       ║"
+    echo "║   djangitv Manual Update Script       ║"
     echo "║   Playlist + Intl + EPG Generator    ║"
     echo "╚══════════════════════════════════════╝"
     echo -e "${NC}"
@@ -82,7 +82,7 @@ fi
 
 # Step 2: Download source
 echo -e "${YELLOW}[2/8] Downloading source playlist...${NC}"
-curl -sSfL --max-time 120 -A "Mozilla/5.0 (dhanytv-updater)" "$SOURCE_URL" -o source_latest.m3u
+curl -sSfL --max-time 120 -A "Mozilla/5.0 (djangitv-updater)" "$SOURCE_URL" -o source_latest.m3u
 echo "  Downloaded: $(wc -c < source_latest.m3u) bytes"
 if [ ! -s source_latest.m3u ]; then
     echo -e "${RED}ERROR: File sumber kosong!${NC}"
@@ -148,20 +148,20 @@ fi
 # Step 5: Normalize playlist and generate OTT-friendly variant
 echo -e "${YELLOW}[6/8] Cleaning playlist syntax & generating OTT variant...${NC}"
 if [ -f "update-script/cleanup_playlist.py" ]; then
-    python3 update-script/cleanup_playlist.py "$TARGET_FILE" --write --ott-output dhanytv-ott.m3u --check "${SANITIZE_ARG[@]}"
+    python3 update-script/cleanup_playlist.py "$TARGET_FILE" --write --ott-output djangitv-ott.m3u --check "${SANITIZE_ARG[@]}"
 else
     echo -e "${RED}ERROR: update-script/cleanup_playlist.py tidak ditemukan!${NC}"
     exit 1
 fi
 
 AFTER=$(grep -c '#EXTINF' "$TARGET_FILE" || echo "0")
-OTT_COUNT=$(grep -c '#EXTINF' dhanytv-ott.m3u 2>/dev/null || echo "0")
+OTT_COUNT=$(grep -c '#EXTINF' djangitv-ott.m3u 2>/dev/null || echo "0")
 echo -e "  ${GREEN}Channel: $BEFORE → $AFTER | OTT: $OTT_COUNT${NC}"
 
 # Step 5b: kembalikan channel DASH/ClearKey astatv ke varian OTT sebagai HLS.
 if [ -f "update-script/astatv_ott.py" ]; then
-    python3 update-script/astatv_ott.py --main "$TARGET_FILE" --ott dhanytv-ott.m3u --write || true
-    OTT_COUNT=$(grep -c '#EXTINF' dhanytv-ott.m3u 2>/dev/null || echo "0")
+    python3 update-script/astatv_ott.py --main "$TARGET_FILE" --ott djangitv-ott.m3u --write || true
+    OTT_COUNT=$(grep -c '#EXTINF' djangitv-ott.m3u 2>/dev/null || echo "0")
     echo -e "  ${GREEN}OTT setelah astatv HLS: $OTT_COUNT${NC}"
 fi
 
@@ -206,17 +206,17 @@ echo -e "${YELLOW}[7b/8] Mengurutkan channel & membangun varian Televizo...${NC}
 cp "$TARGET_FILE" /tmp/pre_sort.m3u
 python3 update-script/sort_channels.py "$TARGET_FILE" --apply \
     --verify-against /tmp/pre_sort.m3u --report /tmp/sort_report.json
-python3 update-script/sort_channels.py dhanytv-ott.m3u --apply --report /tmp/sort_report_ott.json
+python3 update-script/sort_channels.py djangitv-ott.m3u --apply --report /tmp/sort_report_ott.json
 python3 update-script/sort_channels.py "$TARGET_FILE" --check
-python3 update-script/sort_channels.py dhanytv-ott.m3u --check
+python3 update-script/sort_channels.py djangitv-ott.m3u --check
 
 mkdir -p televizo
 python3 update-script/make_televizo.py "$TARGET_FILE" \
-    --out-full televizo/dhanytv-televizo.m3u8 \
-    --out-id televizo/dhanytv-televizo-id.m3u8 \
-    --epg-url "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml" \
+    --out-full televizo/djangitv-televizo.m3u8 \
+    --out-id televizo/djangitv-televizo-id.m3u8 \
+    --epg-url "https://raw.githubusercontent.com/dhasap/djangitv/main/epg.xml" \
     --report televizo/report.json
-echo -e "  ${GREEN}Televizo: $(grep -c '#EXTINF' televizo/dhanytv-televizo.m3u8 || echo 0) penuh / $(grep -c '#EXTINF' televizo/dhanytv-televizo-id.m3u8 || echo 0) Indonesia${NC}"
+echo -e "  ${GREEN}Televizo: $(grep -c '#EXTINF' televizo/djangitv-televizo.m3u8 || echo 0) penuh / $(grep -c '#EXTINF' televizo/djangitv-televizo-id.m3u8 || echo 0) Indonesia${NC}"
 
 # Step 7: Push
 echo -e "${YELLOW}[8/8] Pushing to GitHub...${NC}"
@@ -227,11 +227,11 @@ else
         echo -e "${RED}ERROR: Token diperlukan untuk push!${NC}"
         echo "Gunakan: $0 -t ghp_xxxxx"
     else
-        git config user.name "dhanytv-updater"
-        git config user.email "dhanytv-updater@users.noreply.github.com"
-        git add "$TARGET_FILE" "dhanytv-ott.m3u" "$EPG_OUTPUT" "update-script/" "televizo/"
+        git config user.name "djangitv-updater"
+        git config user.email "djangitv-updater@users.noreply.github.com"
+        git add "$TARGET_FILE" "djangitv-ott.m3u" "$EPG_OUTPUT" "update-script/" "televizo/"
         CHANNEL_COUNT=$(grep -c '#EXTINF' "$TARGET_FILE" || echo "0")
-        OTT_CHANNEL_COUNT=$(grep -c '#EXTINF' dhanytv-ott.m3u 2>/dev/null || echo "0")
+        OTT_CHANNEL_COUNT=$(grep -c '#EXTINF' djangitv-ott.m3u 2>/dev/null || echo "0")
         EPG_CHANNELS=$(grep -c '<channel ' "$EPG_OUTPUT" 2>/dev/null || echo "0")
         COMMIT_DATE=$(date -u '+%Y-%m-%d %H:%M UTC')
         git commit -m "manual-update: Playlist + OTT + EPG ($CHANNEL_COUNT ch, $OTT_CHANNEL_COUNT OTT, $EPG_CHANNELS EPG) - $COMMIT_DATE"
@@ -244,8 +244,8 @@ echo ""
 echo -e "${GREEN}============================================"
 echo "  Update Selesai!"
 echo "============================================"
-echo -e "  Channel  : $(grep -c '#EXTINF' dhanytv.m3u 2>/dev/null || echo 'N/A')"
-echo -e "  OTT Ch   : $(grep -c '#EXTINF' dhanytv-ott.m3u 2>/dev/null || echo 'N/A')"
+echo -e "  Channel  : $(grep -c '#EXTINF' djangitv.m3u 2>/dev/null || echo 'N/A')"
+echo -e "  OTT Ch   : $(grep -c '#EXTINF' djangitv-ott.m3u 2>/dev/null || echo 'N/A')"
 echo -e "  EPG Ch   : $(grep -c '<channel ' epg.xml 2>/dev/null || echo 'N/A')"
 echo -e "  EPG Size : $(du -h epg.xml 2>/dev/null | cut -f1 || echo 'N/A')"
 echo -e "============================================${NC}"
@@ -253,3 +253,4 @@ echo -e "============================================${NC}"
 # Cleanup
 cd /
 rm -rf "$WORK_DIR"
+

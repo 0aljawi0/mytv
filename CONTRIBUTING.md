@@ -1,10 +1,10 @@
-# 🤝 Kontribusi ke dhanytv
+﻿# 🤝 Kontribusi ke djangitv
 
 Terima kasih sudah mau ikut menjaga playlist ini tetap hidup! Berikut cara berkontribusi.
 
 ## ➕ Menambah channel baru
 
-Karena auto-update harian **menimpa `dhanytv.m3u` dengan source terbaru**, channel yang ditambahkan langsung ke `dhanytv.m3u` akan **hilang tiap hari**. Tambahkan channel manual di satu tempat yang aman:
+Karena auto-update harian **menimpa `djangitv.m3u` dengan source terbaru**, channel yang ditambahkan langsung ke `djangitv.m3u` akan **hilang tiap hari**. Tambahkan channel manual di satu tempat yang aman:
 
 **`update-script/extra_channels.m3u`**
 
@@ -18,7 +18,7 @@ https://contoh.com/stream.m3u8
 ```
 
 **Penting:** untuk menghasilkan playlist yang konsisten, gunakan `group-title`
-dari **67 group yang sudah dipakai** di playlist. Cek `dhanytv.m3u` untuk
+dari **67 group yang sudah dipakai** di playlist. Cek `djangitv.m3u` untuk
 referensi. Group populer: `Indonesia Channels`, `Sports`, `Entertainment`,
 `News`, `Music`, `Kids`, `Documentary`, `Movies`, `Animation / Anime Channels`,
 `Auto / Motor / Otomotif Channels`, `Comedy Channels`, `Religious Channels`,
@@ -66,13 +66,13 @@ mati yang terus muncul dari source.
 
 ```bash
 # Validasi & rapikan playlist (harus exit 0)
-python3 update-script/cleanup_playlist.py dhanytv.m3u --write --ott-output dhanytv-ott.m3u --check
+python3 update-script/cleanup_playlist.py djangitv.m3u --write --ott-output djangitv-ott.m3u --check
 
 # Pastikan channel kurasi ter-inject (374+ channel)
 python3 update-script/merge_extra.py
 
 # Generate EPG (butuh source EPG)
-python3 update-script/generate_epg.py --m3u dhanytv.m3u --output epg.xml
+python3 update-script/generate_epg.py --m3u djangitv.m3u --output epg.xml
 
 # Atau semua langkah sekaligus (download + merge + cleanup + EPG):
 bash update-script/update_playlist.sh -s "<source_url>" -n
@@ -103,3 +103,4 @@ workflow di CI juga akan fail.
 - Satu channel = satu blok rapi (properti → `#EXTINF` → URL).
 
 Makasih sudah bantu! ⭐
+

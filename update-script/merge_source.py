@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-"""Merge and sanitize a source M3U playlist into dhanytv.m3u.
+﻿#!/usr/bin/env python3
+"""Merge and sanitize a source M3U playlist into djangitv.m3u.
 
 Handles:
   - Source trace removal (sanitization patterns)
@@ -1465,10 +1465,10 @@ def main() -> int:
     import argparse
 
     parser = argparse.ArgumentParser(
-        description="Merge source M3U into dhanytv with sanitization"
+        description="Merge source M3U into djangitv with sanitization"
     )
     parser.add_argument("source", help="Source M3U file to merge from")
-    parser.add_argument("--target", default="dhanytv.m3u", help="Target playlist (default: dhanytv.m3u)")
+    parser.add_argument("--target", default="djangitv.m3u", help="Target playlist (default: djangitv.m3u)")
     parser.add_argument(
         "--sanitize",
         default="",
@@ -1487,3 +1487,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

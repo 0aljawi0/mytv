@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """repair_playlist.py — buang / ganti entri mati berdasarkan hasil check_playlist.py.
 
 Aturan:
@@ -10,7 +10,7 @@ Aturan:
   * header #EXTVLCOPT/#KODIPROP dibuang saat URL diganti ke astatv (CORS terbuka)
 
 Pakai:
-    python3 update-script/repair_playlist.py dhanytv.m3u /tmp/full2.json --write --report /tmp/repair.json
+    python3 update-script/repair_playlist.py djangitv.m3u /tmp/full2.json --write --report /tmp/repair.json
 """
 from __future__ import annotations
 
@@ -183,7 +183,7 @@ def main() -> int:
             dropped.append({"name": name, "url": url, "status": st, "detail": res.get("detail", "")})
 
     header = next((l for l in text.splitlines() if l.startswith("#EXTM3U")),
-                  '#EXTM3U url-tvg="https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"')
+                  '#EXTM3U url-tvg="https://raw.githubusercontent.com/dhasap/djangitv/main/epg.xml"')
     out = header + "\n" + "\n\n".join(kept) + "\n"
     print("== repair ==")
     print(f"  dipertahankan: {len(kept)}")
@@ -224,3 +224,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

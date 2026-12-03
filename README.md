@@ -1,12 +1,12 @@
-<div align="center">
+﻿<div align="center">
 
-# 📺 dhanytv — IPTV Indonesia Gratis · Playlist M3U & EPG XMLTV
+# 📺 djangitv — IPTV Indonesia Gratis · Playlist M3U & EPG XMLTV
 
 **Playlist IPTV Indonesia gratis** dengan **868 channel live TV** dari **30+ negara**, **EPG XMLTV** lengkap (21.600+ programme), dan **update otomatis tiap hari**. Siap pakai di **TiviMate, Kodi, VLC, OTT Navigator, Android TV & Smart TV**.
 
-[![Auto Update](https://img.shields.io/github/actions/workflow/status/dhasap/dhanytv/auto-update.yml?label=auto-update&logo=githubactions&logoColor=white)](https://github.com/dhasap/dhanytv/actions)
-[![Last Commit](https://img.shields.io/github/last-commit/dhasap/dhanytv?logo=git&logoColor=white)](https://github.com/dhasap/dhanytv/commits/main)
-[![Stars](https://img.shields.io/github/stars/dhasap/dhanytv?style=flat&logo=github)](https://github.com/dhasap/dhanytv/stargazers)
+[![Auto Update](https://img.shields.io/github/actions/workflow/status/dhasap/djangitv/auto-update.yml?label=auto-update&logo=githubactions&logoColor=white)](https://github.com/dhasap/djangitv/actions)
+[![Last Commit](https://img.shields.io/github/last-commit/dhasap/djangitv?logo=git&logoColor=white)](https://github.com/dhasap/djangitv/commits/main)
+[![Stars](https://img.shields.io/github/stars/dhasap/djangitv?style=flat&logo=github)](https://github.com/dhasap/djangitv/stargazers)
 [![Channels](https://img.shields.io/badge/channels-868-blue)](#-kategori-channel)
 [![OTT](https://img.shields.io/badge/OTT--friendly-792-purple)](#-link-playlist)
 [![EPG](https://img.shields.io/badge/EPG-868-channels-green)](#-epg-electronic-program-guide)
@@ -59,13 +59,13 @@ Salin salah satu link di bawah ke IPTV player kamu:
 
 | Link | Keterangan |
 |------|------------|
-| **`https://bit.ly/dhanytv`** | ⭐ Playlist utama (lengkap, termasuk DASH/DRM) |
-| **`https://bit.ly/dhanytv-ott`** | 📺 Playlist OTT-friendly / Smart TV (non-DASH/DRM, HLS saja) |
-| **`https://bit.ly/dhanytv-televizo`** | 📱 Khusus APK Televizo (penuh, DRM DASH dibuang) |
-| **`https://bit.ly/dhanytv-televizo-id`** | 🇮🇩 Khusus APK Televizo — Indonesia saja |
-| **`https://bit.ly/dhanytv-epg`** | 🗓️ EPG XMLTV (jadwal acara) |
+| **`https://bit.ly/djangitv`** | ⭐ Playlist utama (lengkap, termasuk DASH/DRM) |
+| **`https://bit.ly/djangitv-ott`** | 📺 Playlist OTT-friendly / Smart TV (non-DASH/DRM, HLS saja) |
+| **`https://bit.ly/djangitv-televizo`** | 📱 Khusus APK Televizo (penuh, DRM DASH dibuang) |
+| **`https://bit.ly/djangitv-televizo-id`** | 🇮🇩 Khusus APK Televizo — Indonesia saja |
+| **`https://bit.ly/djangitv-epg`** | 🗓️ EPG XMLTV (jadwal acara) |
 
-**Short link:** [`bit.ly/dhanytv`](https://bit.ly/dhanytv) · [`bit.ly/dhanytv-ott`](https://bit.ly/dhanytv-ott) · [`bit.ly/dhanytv-televizo`](https://bit.ly/dhanytv-televizo) · [`bit.ly/dhanytv-televizo-id`](https://bit.ly/dhanytv-televizo-id) · [`bit.ly/dhanytv-epg`](https://bit.ly/dhanytv-epg)
+**Short link:** [`bit.ly/djangitv`](https://bit.ly/djangitv) · [`bit.ly/djangitv-ott`](https://bit.ly/djangitv-ott) · [`bit.ly/djangitv-televizo`](https://bit.ly/djangitv-televizo) · [`bit.ly/djangitv-televizo-id`](https://bit.ly/djangitv-televizo-id) · [`bit.ly/djangitv-epg`](https://bit.ly/djangitv-epg)
 
 | Statistik | Jumlah |
 |-----------|--------|
@@ -98,11 +98,11 @@ Salin salah satu link di bawah ke IPTV player kamu:
 
 1. Buka player → **Add Playlist** / **Tambah Playlist**
 2. Pilih **M3U URL**
-3. Paste: `https://bit.ly/dhanytv`
+3. Paste: `https://bit.ly/djangitv`
 4. Simpan, tunggu loading selesai.
 
 EPG sudah tertanam di header playlist. Kalau jadwal tidak muncul, tambah URL EPG manual:
-`https://bit.ly/dhanytv-epg`
+`https://bit.ly/djangitv-epg`
 
 ### 3. Channel "tidak didukung"?
 
@@ -119,10 +119,10 @@ Kalau kanal itu ber-DRM **ClearKey**, kuncinya sudah ditulis di baris
 
 | Varian | Isi | Untuk |
 |---|---|---|
-| `dhanytv.m3u` | HLS + DASH + ClearKey lengkap | Kodi, OTT Navigator, TiviMate |
-| `dhanytv-ott.m3u` | HLS murni, DASH/DRM dibuang | Smart TV, IPTV Smarters, OttPlayer |
-| `televizo/dhanytv-televizo.m3u8` | HLS + DASH tanpa DRM | APK Televizo |
-| `televizo/dhanytv-televizo-id.m3u8` | Sama, grup Indonesia saja | APK Televizo, pengguna lokal |
+| `djangitv.m3u` | HLS + DASH + ClearKey lengkap | Kodi, OTT Navigator, TiviMate |
+| `djangitv-ott.m3u` | HLS murni, DASH/DRM dibuang | Smart TV, IPTV Smarters, OttPlayer |
+| `televizo/djangitv-televizo.m3u8` | HLS + DASH tanpa DRM | APK Televizo |
+| `televizo/djangitv-televizo-id.m3u8` | Sama, grup Indonesia saja | APK Televizo, pengguna lokal |
 
 ---
 
@@ -195,8 +195,8 @@ Dua file khusus APK **Televizo**, dibuat mengikuti [spesifikasi format Televizo]
 
 | Link pendek | Channel | Isi | Kegunaan |
 |---|---:|---|---|
-| **https://bit.ly/dhanytv-televizo** | **805** | Semua grup, kanal DASH ber-DRM dibuang | Pengguna Televizo yang mau daftar penuh |
-| **https://bit.ly/dhanytv-televizo-id** | **216** | Indonesia saja (grup tidak diubah) | Yang cuma butuh channel lokal |
+| **https://bit.ly/djangitv-televizo** | **805** | Semua grup, kanal DASH ber-DRM dibuang | Pengguna Televizo yang mau daftar penuh |
+| **https://bit.ly/djangitv-televizo-id** | **216** | Indonesia saja (grup tidak diubah) | Yang cuma butuh channel lokal |
 
 | 1. Buka Televizo | 2. Pilih M3U baru | 3. Isi nama + tautan |
 |---|---|---|
@@ -219,19 +219,19 @@ Selain playlist, repo ini punya **web player** statis di folder [`web/`](web/) �
 `web/index.html` (atau deploy ke Cloudflare Pages / Vercel, lihat
 [`web/DEPLOY.md`](web/DEPLOY.md)). Tidak perlu install aplikasi IPTV.
 
-![Beranda web dhanytv — baris "Sedang tayang sekarang" dan grid channel](docs/img/web-beranda.jpg)
+![Beranda web djangitv — baris "Sedang tayang sekarang" dan grid channel](docs/img/web-beranda.jpg)
 
-![Web dhanytv sedang memutar RCTI — judul, jadwal sekarang/berikutnya, channel terkait](docs/img/web-player.jpg)
+![Web djangitv sedang memutar RCTI — judul, jadwal sekarang/berikutnya, channel terkait](docs/img/web-player.jpg)
 
 Sedang memutar **RCTI**: player diplay HLS langsung, di bawahnya tampil jadwal
 **Sekarang / Berikutnya** dari `epg.xml`, tombol ☆ Favoritkan, dan daftar
 **Channel terkait** satu grup.
 
-![Halaman Panduan (EPG) web dhanytv — 829 channel dengan jadwal](docs/img/web-panduan.jpg)
+![Halaman Panduan (EPG) web djangitv — 829 channel dengan jadwal](docs/img/web-panduan.jpg)
 
 | Fitur | Keterangan |
 |---|---|
-| Mode playlist | **OTT (kompatibel)** untuk semua player, **Lengkap** memakai `dhanytv.m3u` (868 channel, DASH/DRM via Shaka) |
+| Mode playlist | **OTT (kompatibel)** untuk semua player, **Lengkap** memakai `djangitv.m3u` (868 channel, DASH/DRM via Shaka) |
 | EPG | Tab **Panduan**: jadwal per channel, progress acara, zona Asia/Jakarta |
 | Pencarian & kategori | Filter langsung dari 831 channel OTT |
 | Favorit | Simpan channel ke `localStorage`, muncul di tab **Favorit** |
@@ -276,26 +276,26 @@ Trigger manual: tab **Actions** → **Auto Update IPTV Playlist** → **Run work
 Contoh pakai lokal:
 
 ```bash
-python3 update-script/check_playlist.py dhanytv.m3u --workers 48 --out /tmp/test.json
-python3 update-script/repair_playlist.py dhanytv.m3u /tmp/test.json --write --report /tmp/repair.json
-python3 update-script/normalize_groups.py dhanytv.m3u --write
+python3 update-script/check_playlist.py djangitv.m3u --workers 48 --out /tmp/test.json
+python3 update-script/repair_playlist.py djangitv.m3u /tmp/test.json --write --report /tmp/repair.json
+python3 update-script/normalize_groups.py djangitv.m3u --write
 ```
 
 Hasil uji terakhir (dari VPS luar Indonesia): **951 channel · 731 `ok` (77%) · 186 `geo 403` · 34 DASH/DRM**.
 186 itu geo-block ke luar Indonesia — di jaringan Indonesia main normal.
 
-**Format:** `dhanytv.m3u` dan `dhanytv-ott.m3u` sama-sama playlist teks standar (`#EXTM3U`) — bisa dipakai di TiviMate, OTT Navigator, IPTV Smarters, VLC, Kodi, Televizo, XCIPTV, dan APK IPTV lain. Kalau aplikasi memaksa ekstensi `.m3u8`, cukup simpan/rename file-nya — isinya identik dan valid.
+**Format:** `djangitv.m3u` dan `djangitv-ott.m3u` sama-sama playlist teks standar (`#EXTM3U`) — bisa dipakai di TiviMate, OTT Navigator, IPTV Smarters, VLC, Kodi, Televizo, XCIPTV, dan APK IPTV lain. Kalau aplikasi memaksa ekstensi `.m3u8`, cukup simpan/rename file-nya — isinya identik dan valid.
 
 ---
 
 ## 📁 Struktur Repo
 
 ```
-├── dhanytv.m3u                 # Playlist utama (868 channel)
-├── dhanytv-ott.m3u             # Playlist OTT-friendly (792 channel, HLS murni, DASH/DRM dibuang)
+├── djangitv.m3u                 # Playlist utama (868 channel)
+├── djangitv-ott.m3u             # Playlist OTT-friendly (792 channel, HLS murni, DASH/DRM dibuang)
 ├── televizo/                   # Varian khusus APK Televizo (penuh + Indonesia)
-│   ├── dhanytv-televizo.m3u8   # 805 channel, DASH non-DRM, DRM dibuang
-│   ├── dhanytv-televizo-id.m3u8# 215 channel Indonesia
+│   ├── djangitv-televizo.m3u8   # 805 channel, DASH non-DRM, DRM dibuang
+│   ├── djangitv-televizo-id.m3u8# 215 channel Indonesia
 │   └── img/                    # 6 screenshot tutorial pasang
 │   └── README.md               # Aturan format + cara pakai
 ├── update-script/popularity.json  # Tabel peringkat popularitas channel
@@ -325,10 +325,10 @@ Hasil uji terakhir (dari VPS luar Indonesia): **951 channel · 731 `ok` (77%) ·
 ## 🛠️ Development
 
 ```bash
-git clone https://github.com/dhasap/dhanytv.git && cd dhanytv
+git clone https://github.com/dhasap/djangitv.git && cd djangitv
 
 # Merge dari source
-python3 update-script/merge_source.py <source.m3u> --target dhanytv.m3u
+python3 update-script/merge_source.py <source.m3u> --target djangitv.m3u
 
 # Inject channel kurasi (World Cup)
 python3 update-script/merge_extra.py
@@ -337,10 +337,10 @@ python3 update-script/merge_extra.py
 python3 update-script/merge_international.py
 
 # Cleanup + generate OTT
-python3 update-script/cleanup_playlist.py dhanytv.m3u --write --ott-output dhanytv-ott.m3u --check
+python3 update-script/cleanup_playlist.py djangitv.m3u --write --ott-output djangitv-ott.m3u --check
 
 # Generate EPG multi-source
-python3 update-script/generate_epg.py --m3u dhanytv.m3u --output epg.xml
+python3 update-script/generate_epg.py --m3u djangitv.m3u --output epg.xml
 
 # Atau semua langkah sekaligus:
 bash update-script/update_playlist.sh -s "<source_url>" -t "<github_token>"
@@ -385,7 +385,7 @@ Channel manual (yang tidak ada di source) ditambahkan di **`update-script/extra_
       </a>
     </td>
     <td align="center" width="140">
-      <a href="https://github.com/dhasap/dhanytv/issues">
+      <a href="https://github.com/dhasap/djangitv/issues">
         <img src="https://img.shields.io/badge/+-kontributor-2b3137?style=flat-square" alt="jadilah kontributor"><br>
         <sub><b>kamu?</b></sub>
       </a>
@@ -461,16 +461,17 @@ Repo ini **tidak meng-host, meng-upload, atau menyimpan konten media apa pun**. 
 
 Star membantu lebih banyak orang menemukan playlist IPTV Indonesia gratis ini.
 
-<a href="https://star-history-virid.vercel.app/?repo=dhasap/dhanytv">
+<a href="https://star-history-virid.vercel.app/?repo=dhasap/djangitv">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://star-history-virid.vercel.app/chart?repo=dhasap/dhanytv&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://star-history-virid.vercel.app/chart?repo=dhasap/dhanytv&theme=light" />
-   <img alt="Star History Chart" src="https://star-history-virid.vercel.app/chart?repo=dhasap/dhanytv&theme=light" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://star-history-virid.vercel.app/chart?repo=dhasap/djangitv&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://star-history-virid.vercel.app/chart?repo=dhasap/djangitv&theme=light" />
+   <img alt="Star History Chart" src="https://star-history-virid.vercel.app/chart?repo=dhasap/djangitv&theme=light" />
  </picture>
 </a>
 
 **Kata kunci:** IPTV Indonesia gratis · playlist M3U Indonesia · M3U8 TV Indonesia · TV online gratis · EPG XMLTV Indonesia · nonton Piala Dunia 2026 gratis · IPTV Smart TV · TiviMate Indonesia · Kodi IPTV · VLC IPTV playlist · streaming bola Indonesia
 
-Made with ❤️ for Indonesian IPTV enthusiasts · [github.com/dhasap/dhanytv](https://github.com/dhasap/dhanytv)
+Made with ❤️ for Indonesian IPTV enthusiasts · [github.com/dhasap/djangitv](https://github.com/dhasap/djangitv)
 
 </div>
+

@@ -1,8 +1,8 @@
-#!/usr/bin/env python3
-"""Merge international channels from iptv-org/iptv into dhanytv.m3u.
+﻿#!/usr/bin/env python3
+"""Merge international channels from iptv-org/iptv into djangitv.m3u.
 
 Downloads country-specific playlists, filters duplicates, and appends
-curated channels to the existing dhanytv playlist.
+curated channels to the existing djangitv playlist.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from pathlib import Path
 
 # ── Target countries ──────────────────────────────────────────
 # (country_code, group_name, max_channels)
-# Countries already in dhanytv: ID, MY, SG, CN, KR (partial), BN
+# Countries already in djangitv: ID, MY, SG, CN, KR (partial), BN
 TARGET_COUNTRIES = [
     ("jp", "Japan", 30),
     ("kr", "Korea", 20),
@@ -105,7 +105,7 @@ def parse_m3u(lines: list[str]) -> list[dict]:
 
 
 def read_existing_tvg_ids(m3u_path: Path) -> set[str]:
-    """Read existing tvg-ids and names from dhanytv.m3u."""
+    """Read existing tvg-ids and names from djangitv.m3u."""
     existing = set()
     if not m3u_path.exists():
         return existing
@@ -297,7 +297,7 @@ def main() -> int:
     parser.add_argument("--ci", action="store_true", help="CI mode: never fail, exit 0 even on errors")
     args = parser.parse_args()
 
-    m3u_path = Path("dhanytv.m3u")
+    m3u_path = Path("djangitv.m3u")
 
     if not m3u_path.exists():
         print(f"ERROR: {m3u_path} not found")
@@ -331,3 +331,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

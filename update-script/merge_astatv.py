@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-"""Merge channel dari astatv ke playlist dhanytv.
+﻿#!/usr/bin/env python3
+"""Merge channel dari astatv ke playlist djangitv.
 
 Sumber: https://astatv.karaa.web.id (host lama astatv-api.pages.dev sudah mati).
 
@@ -346,3 +346,4 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+

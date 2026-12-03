@@ -1,4 +1,4 @@
-## 2026-11-27 — Harvest pengganti kanal mati
+﻿## 2026-11-27 — Harvest pengganti kanal mati
 
 - 10 kanal dipindah ke sumber baru yang lolos dekode ffmpeg: RTV, Indosiar, MDTV, KompasTV, MetroTV, TVOne, JTV, JAKTV, AXN
 - Kanal baru: Nickelodeon (Kids) — permintaan issue #46/#49
@@ -101,7 +101,7 @@ diperbarui otomatis.
   ("New EPG" → "Link to the EPG"), interval update, dan solusi
   "This playlist already exists".
 - Link Televizo di README utama & dokumen Televizo diganti short link:
-  `bit.ly/dhanytv-televizo` (842 kanal) dan `bit.ly/dhanytv-televizo-id` (193 kanal).
+  `bit.ly/djangitv-televizo` (842 kanal) dan `bit.ly/djangitv-televizo-id` (193 kanal).
 
 ## [2026-11-29]
 
@@ -114,8 +114,8 @@ diperbarui otomatis.
 - **Fallback menumpuk.** Kanal yang punya beberapa sumber diletakkan berurutan:
   sumber utama memakai nama aslinya, salinan berikutnya diberi akhiran
   `(2)`, `(3)`, … supaya cadangan langsung terlihat saat sumber pertama mati.
-- **Varian Televizo** di `televizo/`: `dhanytv-televizo.m3u8` (841 kanal) dan
-  `dhanytv-televizo-id.m3u8` (193 kanal Indonesia), dibangun oleh
+- **Varian Televizo** di `televizo/`: `djangitv-televizo.m3u8` (841 kanal) dan
+  `djangitv-televizo-id.m3u8` (193 kanal Indonesia), dibangun oleh
   `update-script/make_televizo.py` mengikuti riset format Televizo 1.9.9.44-d
   (`url-tvg` + `x-tvg-url`, pasangan `http-referrer`/`http-referer`, DASH
   ber-DRM dibuang).
@@ -265,4 +265,5 @@ diperbarui otomatis.
 ---
 
 > Untuk riwayat commit lengkap, lihat
-> [commits](https://github.com/dhasap/dhanytv/commits/main).
+> [commits](https://github.com/dhasap/djangitv/commits/main).
+

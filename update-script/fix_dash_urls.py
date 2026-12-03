@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """fix_dash_urls.py — buat entri DASH astatv benar-benar terbaca sebagai DASH.
 
 Masalah yang diperbaiki
@@ -24,7 +24,7 @@ Yang dikerjakan per entri astatv ``type=dash``:
   * Widevine: hanya penanda tipe, tanpa kunci (tidak bisa didekripsi publik)
 
 Pemakaian:
-    python3 update-script/fix_dash_urls.py dhanytv.m3u --write --report out.json
+    python3 update-script/fix_dash_urls.py djangitv.m3u --write --report out.json
 """
 from __future__ import annotations
 
@@ -315,3 +315,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

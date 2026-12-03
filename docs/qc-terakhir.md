@@ -1,6 +1,6 @@
-# QC Terakhir — 2026-12-02
+﻿# QC Terakhir — 2026-12-02
 
-Uji tayang seluruh `dhanytv.m3u` (872 entri) memakai `update-script/check_playlist.py`
+Uji tayang seluruh `djangitv.m3u` (872 entri) memakai `update-script/check_playlist.py`
 (32 worker): manifest dibaca, segmen/init pertama diunduh, DASH diperiksa sampai
 segmen media. Kegagalan transient diuji ulang serial.
 
@@ -54,7 +54,7 @@ Kegagalan di tabel atas diuji ulang satu per satu sebelum ada yang dibuang:
 
 - `compat_check.py --epg epg.xml` → **0 temuan** pada keempat varian
   (868 / 792 / 805 / 215 entri).
-- `sort_channels.py --check` lolos di `dhanytv.m3u` dan `dhanytv-ott.m3u`.
+- `sort_channels.py --check` lolos di `djangitv.m3u` dan `djangitv-ott.m3u`.
 - 26 unit test Python dan seluruh test parser M3U web lolos.
 - Semua URL DASH berakhiran `.mpd`; `license_key` ClearKey hanya muncul pada URL
   `.mpd` (aturan R13).
@@ -71,3 +71,4 @@ jendela hidup). Uji ulang dengan manifest segar pada `477` dan `5393`:
 segmen pada `startNumber` dan beberapa nomor berikutnya membalas `200`
 (300–430 KB), jadi URL playlist benar; `424` adalah artefak uji, bukan cacat
 playlist.
+

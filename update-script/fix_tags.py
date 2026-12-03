@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
-patch_m3u.py — propose compatibility fixes for dhanytv playlists.
+patch_m3u.py — propose compatibility fixes for djangitv playlists.
 
 NEVER writes into the repo. Output goes to /tmp/qc/kompat/patched/.
 Dry-run by default: prints the diff summary only.
@@ -121,8 +121,8 @@ def patch(path, drop_dead=False, add_inputstream=False):
         lines = lines[1:]
     # url-tvg: pemain (Kodi/TiviMate/OTT Nav) bisa auto-load EPG tanpa set manual
     if "url-tvg=" not in header:
-        header += (' url-tvg="https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"'
-                   ' x-tvg-url="https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"')
+        header += (' url-tvg="https://raw.githubusercontent.com/dhasap/djangitv/main/epg.xml"'
+                   ' x-tvg-url="https://raw.githubusercontent.com/dhasap/djangitv/main/epg.xml"')
     out, log = [header, ""], []
     i = 0
     n = len(lines)
@@ -278,3 +278,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

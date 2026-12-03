@@ -1,21 +1,21 @@
-{
-  "input": "/tmp/opencode/dhanytv/dhanytv.m3u",
-  "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
+﻿{
+  "input": "/tmp/opencode/djangitv/djangitv.m3u",
+  "epg_url": "https://raw.githubusercontent.com/dhasap/djangitv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
   "jumlah_masuk": 868,
   "header_masuk": {
-    "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
-    "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
+    "url-tvg": "https://raw.githubusercontent.com/dhasap/djangitv/main/epg.xml",
+    "x-tvg-url": "https://raw.githubusercontent.com/dhasap/djangitv/main/epg.xml"
   },
   "varian_penuh": {
-    "file": "/tmp/opencode/dhanytv/televizo/dhanytv-televizo.m3u8",
+    "file": "/tmp/opencode/djangitv/televizo/djangitv-televizo.m3u8",
     "jumlah_keluar": 805,
     "dibuang_drm": 63,
     "dibuang_tanpa_tvg_id": 0,
     "dibuang_duplikat": 0
   },
   "varian_indonesia": {
-    "file": "/tmp/opencode/dhanytv/televizo/dhanytv-televizo-id.m3u8",
+    "file": "/tmp/opencode/djangitv/televizo/djangitv-televizo-id.m3u8",
     "jumlah_keluar": 215,
     "filter_grup": [
       "Indonesia Channels",
@@ -659,7 +659,7 @@
   ],
   "jumlah_header_ditambal": 15,
   "epg": {
-    "file": "/tmp/opencode/dhanytv/epg.xml",
+    "file": "/tmp/opencode/djangitv/epg.xml",
     "jumlah_channel_epg": 868,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
@@ -727,3 +727,4 @@
     "WorldCup 2026"
   ]
 }
+

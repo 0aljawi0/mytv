@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """tag_dash.py — tandai entri yang sebenarnya DASH tapi URL-nya berakhiran .m3u8.
 
 Beberapa sumber (astatv) menyajikan MPD di balik path .m3u8. Tanpa penanda,
@@ -8,10 +8,10 @@ Script ini HEAD setiap URL astatv; kalau content-type-nya DASH, entri diberi
     #KODIPROP:inputstream.adaptive.manifest_type=mpd
 sehingga:
   * Kodi / VLC / OTT Navigator memakai parser DASH
-  * cleanup_playlist.py tahu entri ini DASH -> tidak masuk dhanytv-ott.m3u
+  * cleanup_playlist.py tahu entri ini DASH -> tidak masuk djangitv-ott.m3u
 
 Pakai:
-    python3 update-script/tag_dash.py dhanytv.m3u --write
+    python3 update-script/tag_dash.py djangitv.m3u --write
 """
 from __future__ import annotations
 
@@ -150,3 +150,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

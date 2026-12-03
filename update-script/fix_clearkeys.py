@@ -1,10 +1,10 @@
-#!/usr/bin/env python3
-"""Fix shifted ClearKey license keys in dhanytv.m3u.
+﻿#!/usr/bin/env python3
+"""Fix shifted ClearKey license keys in djangitv.m3u.
 
 Embedded correct keys from verified user source files.
 No external downloads needed.
 
-Usage: python3 fix_clearkeys.py dhanytv.m3u [--dry-run]
+Usage: python3 fix_clearkeys.py djangitv.m3u [--dry-run]
 """
 from __future__ import annotations
 
@@ -852,3 +852,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

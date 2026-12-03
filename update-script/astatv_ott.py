@@ -1,7 +1,7 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Tambahkan channel DASH/ClearKey astatv ke varian OTT sebagai HLS.
 
-``cleanup_playlist.py`` membuang SEMUA entri DASH dari ``dhanytv-ott.m3u``
+``cleanup_playlist.py`` membuang SEMUA entri DASH dari ``djangitv-ott.m3u``
 karena player OTT (web, Televizo, Smart TV) tidak paham MPD. Akibatnya 50+
 channel astatv ber-ClearKey hilang dari varian OTT padahal server astatv
 menyediakan hasil repack HLS (``/api/h/<id>.m3u8``) tanpa enkripsi.
@@ -9,7 +9,7 @@ menyediakan hasil repack HLS (``/api/h/<id>.m3u8``) tanpa enkripsi.
 Script ini menjembatani keduanya:
 
 * hanya channel ``type=dash`` + ``drm=clearkey`` (Widevine tidak bisa direpack),
-* hanya channel yang memang sudah ada di ``dhanytv.m3u`` (tidak menambah katalog),
+* hanya channel yang memang sudah ada di ``djangitv.m3u`` (tidak menambah katalog),
 * URL ditulis ke endpoint repack, penanda ``manifest_type=mpd`` dibuang,
 * blok duplikat tidak ditambahkan dua kali.
 
@@ -142,8 +142,8 @@ def repack_ok(base: str, cid: str, timeout: int = 25, attempts: int = 3) -> bool
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument('--main', default='dhanytv.m3u')
-    ap.add_argument('--ott', default='dhanytv-ott.m3u')
+    ap.add_argument('--main', default='djangitv.m3u')
+    ap.add_argument('--ott', default='djangitv-ott.m3u')
     ap.add_argument('--base', default=BASE)
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--report', help='file json ringkasan')
@@ -239,3 +239,4 @@ def main() -> int:
 
 if __name__ == '__main__':
     sys.exit(main())
+

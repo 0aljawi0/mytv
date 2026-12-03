@@ -1,4 +1,4 @@
-/* dhanytv web — dark-first IPTV interface */
+﻿/* djangitv web — dark-first IPTV interface */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
 :root {
@@ -322,3 +322,4 @@ footer.app-footer a { color: var(--accent); }
     -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
   }
 }
+

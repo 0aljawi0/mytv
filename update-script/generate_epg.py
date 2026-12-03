@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-"""Generate dhanytv custom XMLTV EPG with multi-source fallback coverage.
+﻿#!/usr/bin/env python3
+"""Generate djangitv custom XMLTV EPG with multi-source fallback coverage.
 
 Sources (in priority order for programme data):
   1. epgshare01.online — ID1, SG1, MY1, CA2, IT1, FR1, AE1, IN1, ALJAZEERA1
@@ -519,7 +519,7 @@ def make_channel_element(info: PlaylistChannel) -> ET.Element:
     if info.logo:
         ET.SubElement(channel, "icon", {"src": info.logo})
     url = ET.SubElement(channel, "url")
-    url.text = "https://github.com/dhasap/dhanytv"
+    url.text = "https://github.com/dhasap/djangitv"
     return channel
 
 
@@ -710,8 +710,8 @@ def generate(m3u_path: Path, output_path: Path, source_paths: list[Path]) -> dic
     root = ET.Element(
         "tv",
         {
-            "generator-info-name": "dhanytv-custom-epg",
-            "generator-info-url": "https://github.com/dhasap/dhanytv",
+            "generator-info-name": "djangitv-custom-epg",
+            "generator-info-url": "https://github.com/dhasap/djangitv",
         },
     )
 
@@ -791,8 +791,8 @@ def generate(m3u_path: Path, output_path: Path, source_paths: list[Path]) -> dic
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate dhanytv XMLTV EPG with fallback coverage")
-    parser.add_argument("--m3u", default="dhanytv.m3u", help="Input M3U playlist")
+    parser = argparse.ArgumentParser(description="Generate djangitv XMLTV EPG with fallback coverage")
+    parser.add_argument("--m3u", default="djangitv.m3u", help="Input M3U playlist")
     parser.add_argument("--output", default="epg.xml", help="Output XMLTV file")
     parser.add_argument(
         "--sources",
@@ -821,3 +821,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

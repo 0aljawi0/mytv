@@ -1,5 +1,5 @@
-# ============================================================
-# dhanytv - Blocklist URL Stream Mati
+﻿# ============================================================
+# djangitv - Blocklist URL Stream Mati
 # ============================================================
 # Daftar URL stream yang sudah dikonfirmasi MATI (HTTP 404/400/410/500/521)
 # dan akan otomatis dibuang oleh update-script/cleanup_playlist.py pada
@@ -638,3 +638,4 @@ re:^https://astatv(\.karaa\.web\.id|-api\.pages\.dev)/api/s/(2939|2940|2972)\.m3
 #   427 TV Sim Cachoeiro -> upstream 404 "bukan playlist"
 #   431 Terra Viva       -> upstream connect timeout
 re:^https://astatv(\.karaa\.web\.id|-api\.pages\.dev)/api/s/(280|339|427|431)\.m3u8(\?|$)
+

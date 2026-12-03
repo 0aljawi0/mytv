@@ -1,9 +1,9 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """validate_clearkeys.py — buang entri clearkey DASH yang KID manifest-nya
 tidak cocok dengan license_key di playlist (penyebab error '403 kunci salah').
 
 Pemakaian:
-  python3 validate_clearkeys.py dhanytv.m3u [--write]
+  python3 validate_clearkeys.py djangitv.m3u [--write]
 
 - Manifest tak terbaca / geo / timeout -> entri DIPERTAHANKAN (tidak bisa divalidasi).
 - KID terbaca & match   -> entri DIPERTAHANKAN.
@@ -13,7 +13,7 @@ Pemakaian:
 import concurrent.futures as cf
 import re, sys, ssl, urllib.request, ssl as _ssl
 
-M3U = sys.argv[1] if len(sys.argv) > 1 else 'dhanytv.m3u'
+M3U = sys.argv[1] if len(sys.argv) > 1 else 'djangitv.m3u'
 WRITE = '--write' in sys.argv
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0 Safari/537.36'
 CTX = ssl.create_default_context(); CTX.check_hostname=False; CTX.verify_mode=ssl.CERT_NONE
@@ -86,3 +86,4 @@ if WRITE:
     print(f'\nWRITTEN to {M3U}')
 else:
     print('\n(dry-run; tambahkan --write untuk menyimpan)')
+

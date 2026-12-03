@@ -1,4 +1,4 @@
-/* sw.js — service worker dhanytv Web (PWA: offline shell + cache).
+﻿/* sw.js — service worker djangitv Web (PWA: offline shell + cache).
    Strategi:
    - App shell (HTML/CSS/JS/ikon) → cache-first, di-precache saat install.
    - Library CDN (hls.js/Shaka) → stale-while-revalidate.
@@ -88,3 +88,4 @@ self.addEventListener('fetch', (e) => {
     })());
   }
 });
+

@@ -1,13 +1,13 @@
-// main.js — dhanytv Web (aplikasi nonton TV profesional).
+﻿// main.js — djangitv Web (aplikasi nonton TV profesional).
 import { parseM3U, groupSummary } from './lib/m3u.js';
 import { EpgStore, fmtTime } from './lib/epg.js';
 import { Player } from './lib/player.js';
 import { getProxyBase, setProxyBase, needsProxy, hasProxy } from './lib/proxy.js';
 
-const REPO = 'https://raw.githubusercontent.com/dhasap/dhanytv/main';
+const REPO = 'https://raw.githubusercontent.com/dhasap/djangitv/main';
 const SOURCES = {
-  ott:  { url: `${REPO}/dhanytv-ott.m3u`, label: 'OTT (kompatibel)' },
-  full: { url: `${REPO}/dhanytv.m3u`,     label: 'Lengkap (DRM)' },
+  ott:  { url: `${REPO}/djangitv-ott.m3u`, label: 'OTT (kompatibel)' },
+  full: { url: `${REPO}/djangitv.m3u`,     label: 'Lengkap (DRM)' },
 };
 const EPG_URL = `${REPO}/epg.xml`;
 const CACHE_TTL = 60 * 60 * 1000;
@@ -588,3 +588,4 @@ function bindInstall() {
 }
 
 boot();
+

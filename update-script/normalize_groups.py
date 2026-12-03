@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-"""normalize_groups.py — rapikan nama grup playlist dhanytv.
+﻿#!/usr/bin/env python3
+"""normalize_groups.py — rapikan nama grup playlist djangitv.
 
 - Gabungkan grup duplikat/sinonim (Sports Channels + Sports Indo -> Sports, dst).
 - Buang grup sampah (shortener seperti "1 bit.ly", "Sports Indo").
@@ -8,8 +8,8 @@
 Idempotent: menjalankan dua kali tidak mengubah hasil.
 
 Pakai:
-    python3 update-script/normalize_groups.py dhanytv.m3u            # laporan saja
-    python3 update-script/normalize_groups.py dhanytv.m3u --write    # tulis ulang
+    python3 update-script/normalize_groups.py djangitv.m3u            # laporan saja
+    python3 update-script/normalize_groups.py djangitv.m3u --write    # tulis ulang
 """
 from __future__ import annotations
 
@@ -178,3 +178,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

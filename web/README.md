@@ -1,7 +1,7 @@
-# 📺 dhanytv Web — Nonton TV Live di Browser
+﻿# 📺 djangitv Web — Nonton TV Live di Browser
 
-Front-end pemutar (SPA statis) untuk playlist **dhanytv**. Membaca `dhanytv-ott.m3u`
-/ `dhanytv.m3u` + `epg.xml` langsung dari repo (`raw.githubusercontent.com`) lalu
+Front-end pemutar (SPA statis) untuk playlist **djangitv**. Membaca `djangitv-ott.m3u`
+/ `djangitv.m3u` + `epg.xml` langsung dari repo (`raw.githubusercontent.com`) lalu
 memutar stream **HLS / DASH (DRM)** langsung di browser — tanpa install aplikasi IPTV.
 
 ## 🔐 Fase 2 — DRM + Stream Proxy
@@ -117,3 +117,4 @@ playlist repo. Lihat [`DISCLAIMER.md`](../DISCLAIMER.md).
   bukan "Tidak ada channel".
 - **Mobile**: fade kiri baris "Lanjut nonton / Sedang tayang" tidak lagi memotong
   kartu pertama.
+

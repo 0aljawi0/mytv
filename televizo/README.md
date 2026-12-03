@@ -1,6 +1,6 @@
-# 📱 Playlist Televizo — DhanyTV
+﻿# 📱 Playlist Televizo — djangitv
 
-Tutorial bergambar untuk memasang playlist DhanyTV di APK
+Tutorial bergambar untuk memasang playlist djangitv di APK
 **[Televizo](https://televizo.net/)** (Android TV / HP / tablet): dari layar kosong
 sampai siaran jalan lengkap dengan jadwal acara.
 
@@ -8,8 +8,8 @@ sampai siaran jalan lengkap dengan jadwal acara.
 
 | Varian | Link | Channel | Untuk siapa |
 |--------|------|--------:|-------------|
-| **Lengkap** | **https://bit.ly/dhanytv-televizo** | 805 | Semua grup: Indonesia, olahraga, berita, film, anak, regional |
-| **Indonesia saja** | **https://bit.ly/dhanytv-televizo-id** | 215 | Yang cuma butuh kanal lokal + FTA nasional |
+| **Lengkap** | **https://bit.ly/djangitv-televizo** | 805 | Semua grup: Indonesia, olahraga, berita, film, anak, regional |
+| **Indonesia saja** | **https://bit.ly/djangitv-televizo-id** | 215 | Yang cuma butuh kanal lokal + FTA nasional |
 
 Keduanya boleh dipasang bersamaan — Televizo tidak membatasi jumlah playlist.
 
@@ -17,8 +17,8 @@ Keduanya boleh dipasang bersamaan — Televizo tidak membatasi jumlah playlist.
 <summary>Tautan asli (raw GitHub), kalau bit.ly diblokir jaringan</summary>
 
 ```
-https://raw.githubusercontent.com/dhasap/dhanytv/main/televizo/dhanytv-televizo.m3u8
-https://raw.githubusercontent.com/dhasap/dhanytv/main/televizo/dhanytv-televizo-id.m3u8
+https://raw.githubusercontent.com/dhasap/djangitv/main/televizo/djangitv-televizo.m3u8
+https://raw.githubusercontent.com/dhasap/djangitv/main/televizo/djangitv-televizo-id.m3u8
 ```
 
 </details>
@@ -51,12 +51,12 @@ Tekan **Buat playlist**, lalu muncul dua pilihan:
 
 ## 3. Isi nama dan tautan
 
-<img src="img/03-form-playlist.jpg" alt="Form Playlist M3U baru: nama dhanytv dan URL bit.ly" width="300">
+<img src="img/03-form-playlist.jpg" alt="Form Playlist M3U baru: nama djangitv dan URL bit.ly" width="300">
 
 Pada form **Playlist M3U baru**:
 
-1. **Nama playlist** — bebas, contoh `dhanytv` (atau `dhanytv-id` untuk varian Indonesia).
-2. **Tautan playlist** — tempel `https://bit.ly/dhanytv-televizo`. Harus berawalan
+1. **Nama playlist** — bebas, contoh `djangitv` (atau `djangitv-id` untuk varian Indonesia).
+2. **Tautan playlist** — tempel `https://bit.ly/djangitv-televizo`. Harus berawalan
    `http://`, `https://`, atau `ftp://`. Tombol *“Atau lampirkan sebuah berkas”*
    hanya dipakai kalau file sudah diunduh manual.
 3. Biarkan **Nyalakan playlist** menyala.
@@ -126,10 +126,10 @@ lewat `tvg-id`.
 
 **Pengaturan → EPG → New EPG**:
 
-- **EPG name**: `DhanyTV`
-- **Link to the EPG**: `https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml`
+- **EPG name**: `djangitv`
+- **Link to the EPG**: `https://raw.githubusercontent.com/dhasap/djangitv/main/epg.xml`
 
-Lalu **Assign program guide** ke playlist DhanyTV. `epg.xml` memuat 868 channel
+Lalu **Assign program guide** ke playlist djangitv. `epg.xml` memuat 868 channel
 dan seluruh `tvg-id` di playlist ada di dalamnya (0 kanal tanpa EPG).
 
 ---
@@ -176,10 +176,10 @@ pernyataan developer, dan panduan pihak ketiga.
 ## 🛠️ Membangun ulang
 
 ```bash
-python3 update-script/make_televizo.py dhanytv.m3u \
-  --out-full televizo/dhanytv-televizo.m3u8 \
-  --out-id   televizo/dhanytv-televizo-id.m3u8 \
-  --epg-url  https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml \
+python3 update-script/make_televizo.py djangitv.m3u \
+  --out-full televizo/djangitv-televizo.m3u8 \
+  --out-id   televizo/djangitv-televizo-id.m3u8 \
+  --epg-url  https://raw.githubusercontent.com/dhasap/djangitv/main/epg.xml \
   --report   televizo/report.json
 ```
 
@@ -194,3 +194,4 @@ auto-update, sebelum Safety Gate.
 - DRM tersisa: **0**; duplikat URL: **0**.
 - Uji tayang playlist induk: kanal Indonesia 115/131 jalan (87,8%).
   Detail: [`../docs/qc-terakhir.md`](../docs/qc-terakhir.md).
+

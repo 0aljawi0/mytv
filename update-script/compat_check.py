@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
-compat_check.py — strict M3U/M3U8 linter for dhanytv playlists.
+compat_check.py — strict M3U/M3U8 linter for djangitv playlists.
 
 Rules encoded from vendor documentation (see REPORT.md "Bukti dokumentasi"):
   R1  first line must be exactly #EXTM3U, no BOM
@@ -17,7 +17,7 @@ Rules encoded from vendor documentation (see REPORT.md "Bukti dokumentasi"):
   R12 known dead hosts
 
 Usage:
-  python3 compat_check.py dhanytv.m3u --epg epg.xml [--no-dash] [--json out.json]
+  python3 compat_check.py djangitv.m3u --epg epg.xml [--no-dash] [--json out.json]
 Exit code: 0 clean, 1 findings.
 """
 import re, sys, json, argparse, pathlib
@@ -256,3 +256,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

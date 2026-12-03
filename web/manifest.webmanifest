@@ -1,7 +1,7 @@
-{
-  "name": "dhanytv — Nonton TV Live",
-  "short_name": "dhanytv",
-  "description": "Nonton 1100+ channel TV live Indonesia & internasional di browser. Playlist dhanytv + EPG.",
+﻿{
+  "name": "djangitv — Nonton TV Live",
+  "short_name": "djangitv",
+  "description": "Nonton 1100+ channel TV live Indonesia & internasional di browser. Playlist djangitv + EPG.",
   "lang": "id",
   "dir": "ltr",
   "start_url": "./",
@@ -17,3 +17,4 @@
     { "src": "public/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
+
