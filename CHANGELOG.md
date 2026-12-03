@@ -11,6 +11,7 @@
   (international), and entertainment channels.
 - Filtered `epg.xml` to match the remaining 21 national channels (channels +
   programmes).
+- Standardized all channel groups to `group-title="TV Nasional Indonesia"`.
 - Backed up original files:
   - `djangitv.m3u.20261203_120828.bak`
   - `epg.xml.20261203_120828.bak`
