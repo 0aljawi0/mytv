@@ -1,5 +1,14 @@
 # Change Log
 
+## 2026-12-03 - Ganti stream RCTI/SCTV/GTV/ANTV ke non-DRM, hapus duplikat
+
+### Changes
+- RCTI: ganti ke `allcutv.rctiplus.id/rcti2023.m3u8` (HLS, non-DRM, terverifikasi 200), hapus clearkey + duplikat "(Alt)".
+- SCTV: ganti ke `202.150.172.59/SCTV/tracks-v1a1/mono.m3u8` (non-DRM, iptv-org check:passed), hapus dens.tv (404).
+- GTV: ganti ke `r-plus.sedotcw3.workers.dev/index.m3u8?id=gtv` (non-DRM, terverifikasi 200), hapus duplikat mncmedia.
+- ANTV: ganti ke `proxy-v.rctiplus.id/live/web/antv/index.m3u8` (non-DRM, iptv-org check:passed), hapus dens.tv (404).
+- Satu stream per channel, tidak ada duplikat, tidak ada DRM/clearkey.
+
 ## 2026-12-03 - RCTI DRM (clearkey) & hapus MNC; EPG refresh
 
 ### Changes
