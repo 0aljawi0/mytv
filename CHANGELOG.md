@@ -1,5 +1,19 @@
 # Change Log
 
+## 2026-12-11 - Indosiar: DensTV h218 langsung (fix buffering astatv)
+
+### Changes
+- Indosiar: ganti proxy `astatv.karaa.web.id/api/s/1053.m3u8` ke sumber DensTV
+  langsung `op-flashcon-digdayahd-1.dens.tv/h/h218/index.m3u8` (master HLS,
+  720p50 ~2.4 Mbps + fallback 360p ~0.68 Mbps).
+- Terukur dari mesin ini: astatv hanya ~1 Mbps dan tidak stabil (segmen 4 detik
+  butuh 5-9 detik -> buffering), sedangkan DensTV langsung ~15 Mbps dan segmen
+  4 detik selesai <0.7 detik. Sumber konten sama, hanya hop proxy yang dibuang.
+- Headers DensTV (Referer/Origin/User-Agent + KODIPROP/EXTHTTP) ditambahkan.
+- `update-script/extra_channels.m3u` dan `update-script/protected_channels.json`
+  ikut diupdate supaya sumber baru bertahan saat auto-update mingguan.
+- Lolos `check_playlist.py`: status `ok`.
+
 ## 2026-12-03 - Ganti stream RCTI/SCTV/GTV/ANTV ke non-DRM, hapus duplikat
 
 ### Changes

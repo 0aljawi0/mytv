@@ -40,9 +40,12 @@ https://vidio123.mikrofast.web.id/vidio/782/index.mpd
 #EXTINF:-1 tvg-id="iNews.id" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/INews.png/640px-INews.png" group-title="Indonesia Channels,MyMom",iNews HD
 https://live.i-news.tv/hls/stream.m3u8
 
-# --- Indosiar (astatv HLS, verified Indosiar HD) ---
+# --- Indosiar (DensTV h218 langsung: 720p50 + 360p fallback, bebas buffering) ---
 #EXTINF:-1 tvg-id="Indosiar.id" tvg-logo="https://thumbor.prod.vidiocdn.com/0plBZ7Gso7gNBJxid9ksA8HMGxc=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/205/54ab19.png" group-title="Indonesia Channels,Favorite,MyMom",Indosiar HD
-https://astatv.karaa.web.id/api/s/1053.m3u8
+#EXTVLCOPT:http-referrer=https://www.dens.tv/
+#EXTVLCOPT:http-origin=https://www.dens.tv
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36
+https://op-flashcon-digdayahd-1.dens.tv/h/h218/index.m3u8
 
 # --- TransTV (nl.m3u8 host ID — sehat dari IP Indonesia) ---
 #EXTINF:-1 tvg-id="TransTV.id" tvg-logo="https://thumbor.prod.vidiocdn.com/__j35q7LPpcS2EgkR7v8GpE4USQ=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/733/ecaa60.png" group-title="Indonesia Channels,Favorite,MyMom",TransTV HD
