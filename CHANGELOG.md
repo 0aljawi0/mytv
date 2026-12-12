@@ -1,5 +1,18 @@
 # Change Log
 
+## 2026-12-12 - TransTV/Trans7: master playlist CNN Indonesia (fix buffering)
+
+### Changes
+- TransTV & Trans7: replace the per-token media playlist URL (which only
+  exposed a truncated window of segments, causing constant rebuffering) with
+  the version-stable master playlist (`.../chunklist.m3u8`).
+- The master exposes 3 HLS variants (1280x720 744.1 kbps, 854x480 544.1 kbps,
+  640x360 344.1 kbps) so the player can pick a bitrate instead of stalling.
+- `djangitv.m3u`, `update-script/protected_channels.json`, and
+  `update-script/extra_channels.m3u` were updated so the new source survives
+  the weekly auto-update.
+- Verified: master + variant playlists for TransTV/Trans7 return 200.
+
 ## 2026-12-11 - Indosiar: DensTV h218 langsung (fix buffering astatv)
 
 ### Changes
