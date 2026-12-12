@@ -5,15 +5,20 @@
 https://allcutv.rctiplus.id/rcti2023.m3u8
 
 #EXTINF:-1 tvg-id="SCTV.id" tvg-logo="https://thumbor.prod.vidiocdn.com/kH-K9J4cROqL0TZrAyQhw7P5pBk=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/204/4e9f5c.png" group-title="TV Nasional Indonesia",SCTV HD
-http://202.150.172.59/SCTV/tracks-v1a1/mono.m3u8
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:mimetype=application/dash+xml
+#KODIPROP:inputstream.adaptive.manifest_headers=User-Agent=VidioPlayer/2612.1.7
+#KODIPROP:inputstream.adaptive.stream_headers=User-Agent=VidioPlayer/2612.1.7
+https://etslive-v3-vidio-com-tokenized.akamaized.net/stream/204/res=1080p/file/stream.mpd?hdntl=exp=1797051203~acl=%2fstream%2f204%2fres%3d1080p%2ffile%2fstream.mpd!%2fstream%2f204%2ffile%2f*%2faac%2f*!%2fstream%2f204%2ffile%2f*%2f*-1080p%2f*!%2fstream%2f204%2ffile%2f*%2f*-720p%2f*!%2fstream%2f204%2ffile%2f*%2f*-480p%2f*!%2fstream%2f204%2ffile%2f*%2f*-360p%2f*~id=107903652~data=hdntl~hmac=e2f9810da17d879892e111ca1727008ea7c18fe399ed624dcd4b669348914965
 
 #EXTINF:-1 tvg-id="Indosiar.id" tvg-logo="https://thumbor.prod.vidiocdn.com/0plBZ7Gso7gNBJxid9ksA8HMGxc=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/205/54ab19.png" group-title="TV Nasional Indonesia",Indosiar HD
-#EXTVLCOPT:http-referrer=https://www.dens.tv/
-#EXTVLCOPT:http-origin=https://www.dens.tv
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36
-#KODIPROP:inputstream.adaptive.stream_headers=Referer=https://www.dens.tv/|referrer=https://www.dens.tv/|Origin=https://www.dens.tv|User-Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36|user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36
-#EXTHTTP:{"Referer":"https://www.dens.tv/","referrer":"https://www.dens.tv/","Origin":"https://www.dens.tv","User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"}
-https://op-flashcon-digdayahd-1.dens.tv/h/h218/index.m3u8
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:mimetype=application/dash+xml
+#KODIPROP:inputstream.adaptive.manifest_headers=User-Agent=VidioPlayer/2612.1.7
+#KODIPROP:inputstream.adaptive.stream_headers=User-Agent=VidioPlayer/2612.1.7
+https://etslive-v3-vidio-com-tokenized.akamaized.net/stream/205/res=1080p/file/stream.mpd?hdntl=exp=1797051585~acl=%2fstream%2f205%2fres%3d1080p%2ffile%2fstream.mpd!%2fstream%2f205%2ffile%2f*%2faac%2f*!%2fstream%2f205%2ffile%2f*%2f*-1080p%2f*!%2fstream%2f205%2ffile%2f*%2f*-720p%2f*!%2fstream%2f205%2ffile%2f*%2f*-480p%2f*!%2fstream%2f205%2ffile%2f*%2f*-360p%2f*~id=107903652~data=hdntl~hmac=73e2bafbe56713386c8060fe903eb65e06eb70c727e8fe13decc71ac28f247ac
 
 #EXTINF:-1 tvg-id="10" tvg-name="GTV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=QMTSAaTZ7LDIaeNYOVnEXfN-W7MaR7lHVMDsRCo8B469qIpj4tbPO_TXy-u1UAeQarmIhu_Q5TamyZPCth147aUM67xsdwU7JG1px8sFMCZL41_rZzbw90MN92Q1Qp_VUPjjJG1Tag7BOLv4UM_LjOeLJ4X7bwRQZ7KW6XjnzbZe1hZ0bjNfQwf1kzrw2wNYlyg_1bRY-fYiRvi8WmcJ4l-yEnj6fwBODQ" group-title="TV Nasional Indonesia",GTV
 #EXTVLCOPT:http-referrer=https://www.rctiplus.com/
